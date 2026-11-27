@@ -1,0 +1,393 @@
+{
+  "dataset": "no-interference_qwen_java_toy_dataset",
+  "language": "java",
+  "kind": "no-interference",
+  "prompt": "pro",
+  "clean": true,
+  "expected": "not_interference",
+  "total": 10,
+  "correct": 9,
+  "accuracy": 0.9,
+  "records": [
+    {
+      "scenario": "001S",
+      "expected": "not_interference",
+      "rawChoice": "not_interference",
+      "predicted": "not_interference",
+      "threshold": 0.7,
+      "correct": true,
+      "elapsedMs": 242,
+      "response": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "conflict": {
+            "type": "choice",
+            "choice": "not_interference",
+            "confidence": 0.84,
+            "probabilities": {
+              "interference": 0.08,
+              "not_interference": 0.92
+            }
+          },
+          "interference": {
+            "type": "choice",
+            "choice": "none_above",
+            "confidence": 0.81,
+            "probabilities": {
+              "different_superior_triangle": 0.06,
+              "different_lateral_triangle": 0.07,
+              "equal_superior_triangle": 0.01,
+              "none_above": 0.86
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 1505,
+          "output_tokens": 101
+        }
+      }
+    },
+    {
+      "scenario": "002S",
+      "expected": "not_interference",
+      "rawChoice": "not_interference",
+      "predicted": "not_interference",
+      "threshold": 0.7,
+      "correct": true,
+      "elapsedMs": 217,
+      "response": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "conflict": {
+            "type": "choice",
+            "choice": "not_interference",
+            "confidence": 0.98,
+            "probabilities": {
+              "interference": 0.01,
+              "not_interference": 0.99
+            }
+          },
+          "interference": {
+            "type": "choice",
+            "choice": "none_above",
+            "confidence": 0.91,
+            "probabilities": {
+              "different_superior_triangle": 0.03,
+              "different_lateral_triangle": 0.03,
+              "equal_superior_triangle": 0.01,
+              "none_above": 0.93
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 1443,
+          "output_tokens": 101
+        }
+      }
+    },
+    {
+      "scenario": "003S",
+      "expected": "not_interference",
+      "rawChoice": "not_interference",
+      "predicted": "not_interference",
+      "threshold": 0.7,
+      "correct": true,
+      "elapsedMs": 228,
+      "response": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "conflict": {
+            "type": "choice",
+            "choice": "not_interference",
+            "confidence": 1,
+            "probabilities": {
+              "interference": 0,
+              "not_interference": 1
+            }
+          },
+          "interference": {
+            "type": "choice",
+            "choice": "none_above",
+            "confidence": 0.95,
+            "probabilities": {
+              "different_superior_triangle": 0.01,
+              "different_lateral_triangle": 0.02,
+              "equal_superior_triangle": 0.01,
+              "none_above": 0.96
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 1553,
+          "output_tokens": 101
+        }
+      }
+    },
+    {
+      "scenario": "004S",
+      "expected": "not_interference",
+      "rawChoice": "not_interference",
+      "predicted": "not_interference",
+      "threshold": 0.7,
+      "correct": true,
+      "elapsedMs": 229,
+      "response": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "conflict": {
+            "type": "choice",
+            "choice": "not_interference",
+            "confidence": 0.98,
+            "probabilities": {
+              "interference": 0.01,
+              "not_interference": 0.99
+            }
+          },
+          "interference": {
+            "type": "choice",
+            "choice": "none_above",
+            "confidence": 0.97,
+            "probabilities": {
+              "different_superior_triangle": 0,
+              "different_lateral_triangle": 0.02,
+              "equal_superior_triangle": 0,
+              "none_above": 0.98
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 1447,
+          "output_tokens": 101
+        }
+      }
+    },
+    {
+      "scenario": "005S",
+      "expected": "not_interference",
+      "rawChoice": "not_interference",
+      "predicted": "not_interference",
+      "threshold": 0.7,
+      "correct": true,
+      "elapsedMs": 231,
+      "response": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "conflict": {
+            "type": "choice",
+            "choice": "not_interference",
+            "confidence": 0.78,
+            "probabilities": {
+              "interference": 0.11,
+              "not_interference": 0.89
+            }
+          },
+          "interference": {
+            "type": "choice",
+            "choice": "none_above",
+            "confidence": 0.39,
+            "probabilities": {
+              "different_superior_triangle": 0.37,
+              "different_lateral_triangle": 0.08,
+              "equal_superior_triangle": 0.01,
+              "none_above": 0.54
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 1476,
+          "output_tokens": 101
+        }
+      }
+    },
+    {
+      "scenario": "006S",
+      "expected": "not_interference",
+      "rawChoice": "not_interference",
+      "predicted": "not_interference",
+      "threshold": 0.7,
+      "correct": true,
+      "elapsedMs": 222,
+      "response": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "conflict": {
+            "type": "choice",
+            "choice": "not_interference",
+            "confidence": 0.86,
+            "probabilities": {
+              "interference": 0.07,
+              "not_interference": 0.93
+            }
+          },
+          "interference": {
+            "type": "choice",
+            "choice": "none_above",
+            "confidence": 0.83,
+            "probabilities": {
+              "different_superior_triangle": 0.05,
+              "different_lateral_triangle": 0.05,
+              "equal_superior_triangle": 0.03,
+              "none_above": 0.87
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 1554,
+          "output_tokens": 101
+        }
+      }
+    },
+    {
+      "scenario": "007S",
+      "expected": "not_interference",
+      "rawChoice": "not_interference",
+      "predicted": "undecided",
+      "threshold": 0.7,
+      "correct": false,
+      "elapsedMs": 241,
+      "response": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "conflict": {
+            "type": "choice",
+            "choice": "not_interference",
+            "confidence": 0.28,
+            "probabilities": {
+              "interference": 0.36,
+              "not_interference": 0.64
+            }
+          },
+          "interference": {
+            "type": "choice",
+            "choice": "none_above",
+            "confidence": 0.32,
+            "probabilities": {
+              "different_superior_triangle": 0.25,
+              "different_lateral_triangle": 0.22,
+              "equal_superior_triangle": 0.04,
+              "none_above": 0.49
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 1477,
+          "output_tokens": 101
+        }
+      }
+    },
+    {
+      "scenario": "008S",
+      "expected": "not_interference",
+      "rawChoice": "not_interference",
+      "predicted": "not_interference",
+      "threshold": 0.7,
+      "correct": true,
+      "elapsedMs": 243,
+      "response": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "conflict": {
+            "type": "choice",
+            "choice": "not_interference",
+            "confidence": 0.52,
+            "probabilities": {
+              "interference": 0.24,
+              "not_interference": 0.76
+            }
+          },
+          "interference": {
+            "type": "choice",
+            "choice": "none_above",
+            "confidence": 0.4,
+            "probabilities": {
+              "different_superior_triangle": 0.14,
+              "different_lateral_triangle": 0.23,
+              "equal_superior_triangle": 0.08,
+              "none_above": 0.55
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 1516,
+          "output_tokens": 101
+        }
+      }
+    },
+    {
+      "scenario": "009S",
+      "expected": "not_interference",
+      "rawChoice": "not_interference",
+      "predicted": "not_interference",
+      "threshold": 0.7,
+      "correct": true,
+      "elapsedMs": 236,
+      "response": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "conflict": {
+            "type": "choice",
+            "choice": "not_interference",
+            "confidence": 0.98,
+            "probabilities": {
+              "interference": 0.01,
+              "not_interference": 0.99
+            }
+          },
+          "interference": {
+            "type": "choice",
+            "choice": "none_above",
+            "confidence": 0.92,
+            "probabilities": {
+              "different_superior_triangle": 0.01,
+              "different_lateral_triangle": 0.03,
+              "equal_superior_triangle": 0.02,
+              "none_above": 0.94
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 1533,
+          "output_tokens": 101
+        }
+      }
+    },
+    {
+      "scenario": "010S",
+      "expected": "not_interference",
+      "rawChoice": "not_interference",
+      "predicted": "not_interference",
+      "threshold": 0.7,
+      "correct": true,
+      "elapsedMs": 204,
+      "response": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "conflict": {
+            "type": "choice",
+            "choice": "not_interference",
+            "confidence": 0.66,
+            "probabilities": {
+              "interference": 0.17,
+              "not_interference": 0.83
+            }
+          },
+          "interference": {
+            "type": "choice",
+            "choice": "none_above",
+            "confidence": 0.73,
+            "probabilities": {
+              "different_superior_triangle": 0.06,
+              "different_lateral_triangle": 0.12,
+              "equal_superior_triangle": 0.02,
+              "none_above": 0.8
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 1697,
+          "output_tokens": 101
+        }
+      }
+    }
+  ]
+}

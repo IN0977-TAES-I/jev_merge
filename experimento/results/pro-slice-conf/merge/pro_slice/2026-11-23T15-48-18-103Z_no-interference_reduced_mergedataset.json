@@ -1,0 +1,2170 @@
+{
+  "dataset": "no-interference_reduced_mergedataset",
+  "kind": "no-interference",
+  "variant": "pro_slice",
+  "clean": false,
+  "records": [
+    {
+      "scenario": "001S_elasticsearch_org.elasticsearch.index.query.SimpleIndexQueryParserTests_setup()",
+      "kind": "no-interference",
+      "elapsedMs": 410,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.58,
+        "probabilities": {
+          "interference": 0.21,
+          "not_interference": 0.79
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.31,
+        "probabilities": {
+          "different_superior_triangle": 0.34,
+          "different_lateral_triangle": 0.17,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.48
+        }
+      }
+    },
+    {
+      "scenario": "002S_elasticsearch_org.elasticsearch.index.query.MultiMatchQueryBuilder_doXContent(XContentBuilder,_Params)",
+      "kind": "no-interference",
+      "elapsedMs": 1600,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.5,
+        "probabilities": {
+          "interference": 0.75,
+          "not_interference": 0.25
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.55,
+        "probabilities": {
+          "different_superior_triangle": 0.19,
+          "different_lateral_triangle": 0.66,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.12
+        }
+      }
+    },
+    {
+      "scenario": "002S_elasticsearch_org.elasticsearch.index.query.support.NestedInnerQueryParseSupport_setPathLevel()",
+      "kind": "no-interference",
+      "elapsedMs": 816,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.5,
+        "probabilities": {
+          "interference": 0.75,
+          "not_interference": 0.25
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.43,
+        "probabilities": {
+          "different_superior_triangle": 0.57,
+          "different_lateral_triangle": 0.37,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.05
+        }
+      }
+    },
+    {
+      "scenario": "003S_elasticsearch_org.elasticsearch.index.analysis.commongrams.CommonGramsTokenFilterFactoryTests_testCommonGramsAnalysis()",
+      "kind": "no-interference",
+      "elapsedMs": 410,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.2,
+        "probabilities": {
+          "interference": 0.6,
+          "not_interference": 0.4
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.4,
+        "probabilities": {
+          "different_superior_triangle": 0.55,
+          "different_lateral_triangle": 0.34,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.09
+        }
+      }
+    },
+    {
+      "scenario": "003S_elasticsearch_org.elasticsearch.index.analysis.commongrams.CommonGramsTokenFilterFactoryTests_testQueryModeCommonGramsAnalysis()",
+      "kind": "no-interference",
+      "elapsedMs": 805,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.22,
+        "probabilities": {
+          "interference": 0.61,
+          "not_interference": 0.39
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.36,
+        "probabilities": {
+          "different_superior_triangle": 0.52,
+          "different_lateral_triangle": 0.37,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.09
+        }
+      }
+    },
+    {
+      "scenario": "003S_elasticsearch_org.elasticsearch.index.analysis.KuromojiAnalysisTests_createAnalysisService()",
+      "kind": "no-interference",
+      "elapsedMs": 405,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.02,
+        "probabilities": {
+          "interference": 0.49,
+          "not_interference": 0.51
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.43,
+        "probabilities": {
+          "different_superior_triangle": 0.57,
+          "different_lateral_triangle": 0.28,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.13
+        }
+      }
+    },
+    {
+      "scenario": "003S_elasticsearch_org.elasticsearch.index.analysis.synonyms.SynonymsAnalysisTest_testSynonymsAnalysis()",
+      "kind": "no-interference",
+      "elapsedMs": 393,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.2,
+        "probabilities": {
+          "interference": 0.4,
+          "not_interference": 0.6
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.55,
+        "probabilities": {
+          "different_superior_triangle": 0.66,
+          "different_lateral_triangle": 0.21,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.1
+        }
+      }
+    },
+    {
+      "scenario": "004S_okhttp_com.squareup.okhttp.OkHttpClient_copyWithDefaults()",
+      "kind": "no-interference",
+      "elapsedMs": 401,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.34,
+        "probabilities": {
+          "interference": 0.67,
+          "not_interference": 0.33
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.24,
+        "probabilities": {
+          "different_superior_triangle": 0.38,
+          "different_lateral_triangle": 0.43,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.17
+        }
+      }
+    },
+    {
+      "scenario": "005S_SimianArmy_com.netflix.simianarmy.basic.janitor.BasicJanitorMonkeyContext_getInstanceJanitor()",
+      "kind": "no-interference",
+      "elapsedMs": 405,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.22,
+        "probabilities": {
+          "interference": 0.39,
+          "not_interference": 0.61
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.29,
+        "probabilities": {
+          "different_superior_triangle": 0.47,
+          "different_lateral_triangle": 0.25,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.26
+        }
+      }
+    },
+    {
+      "scenario": "006S_druid_com.metamx.druid.loading.S3SegmentPusher_push(File,_DataSegment)",
+      "kind": "no-interference",
+      "elapsedMs": 799,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.1,
+        "probabilities": {
+          "interference": 0.45,
+          "not_interference": 0.55
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.21,
+        "probabilities": {
+          "different_superior_triangle": 0.4,
+          "different_lateral_triangle": 0.41,
+          "equal_superior_triangle": 0.04,
+          "none_above": 0.15
+        }
+      }
+    },
+    {
+      "scenario": "007S_webbit_org.webbitserver.netty.WebSocketClient$HandshakeChannelHandler_adjustPipelineToWebSocket(ChannelHandlerContext,_MessageEvent,_ChannelHandler,_ChannelHandler)",
+      "kind": "no-interference",
+      "elapsedMs": 399,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.1,
+        "probabilities": {
+          "interference": 0.55,
+          "not_interference": 0.45
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.17,
+        "probabilities": {
+          "different_superior_triangle": 0.38,
+          "different_lateral_triangle": 0.32,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.29
+        }
+      }
+    },
+    {
+      "scenario": "011S_spring-boot_org.springframework.boot.context.embedded.undertow.UndertowEmbeddedServletContainerFactory_createDeploymentManager(Servlet",
+      "kind": "no-interference",
+      "elapsedMs": 401,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.26,
+        "probabilities": {
+          "interference": 0.37,
+          "not_interference": 0.63
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.17,
+        "probabilities": {
+          "different_superior_triangle": 0.38,
+          "different_lateral_triangle": 0.37,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.23
+        }
+      }
+    },
+    {
+      "scenario": "013S_titan_com.thinkaurelius.titan.graphdb.database.serialize.SerializerInitialization_initialize(Serializer)",
+      "kind": "no-interference",
+      "elapsedMs": 400,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.26,
+        "probabilities": {
+          "interference": 0.63,
+          "not_interference": 0.37
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.28,
+        "probabilities": {
+          "different_superior_triangle": 0.46,
+          "different_lateral_triangle": 0.39,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.13
+        }
+      }
+    },
+    {
+      "scenario": "014S_jsoup_org.jsoup.helper.HttpConnection_createConnection(Connection.Request)",
+      "kind": "no-interference",
+      "elapsedMs": 405,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.58,
+        "probabilities": {
+          "interference": 0.21,
+          "not_interference": 0.79
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.29,
+        "probabilities": {
+          "different_superior_triangle": 0.26,
+          "different_lateral_triangle": 0.26,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.47
+        }
+      }
+    },
+    {
+      "scenario": "015S_retrofit_retrofit.RestAdapter_logAndReplaceRequest(Request)",
+      "kind": "no-interference",
+      "elapsedMs": 404,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.22,
+        "probabilities": {
+          "interference": 0.61,
+          "not_interference": 0.39
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.39,
+        "probabilities": {
+          "different_superior_triangle": 0.37,
+          "different_lateral_triangle": 0.54,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.08
+        }
+      }
+    },
+    {
+      "scenario": "015S_retrofit_retrofit.RestAdapter_logAndReplaceResponse(String,_Response,_long)",
+      "kind": "no-interference",
+      "elapsedMs": 403,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.16,
+        "probabilities": {
+          "interference": 0.58,
+          "not_interference": 0.42
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.36,
+        "probabilities": {
+          "different_superior_triangle": 0.38,
+          "different_lateral_triangle": 0.52,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.08
+        }
+      }
+    },
+    {
+      "scenario": "017S_okhttp_com.squareup.okhttp.internal.bytes.GzipSource_consumeHeader(Deadline)",
+      "kind": "no-interference",
+      "elapsedMs": 398,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.06,
+        "probabilities": {
+          "interference": 0.47,
+          "not_interference": 0.53
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.15,
+        "probabilities": {
+          "different_superior_triangle": 0.3,
+          "different_lateral_triangle": 0.36,
+          "equal_superior_triangle": 0.04,
+          "none_above": 0.3
+        }
+      }
+    },
+    {
+      "scenario": "018S_HikariCP_com.zaxxer.hikari.HikariConfig_validate()",
+      "kind": "no-interference",
+      "elapsedMs": 407,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.34,
+        "probabilities": {
+          "interference": 0.67,
+          "not_interference": 0.33
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.59,
+        "probabilities": {
+          "different_superior_triangle": 0.22,
+          "different_lateral_triangle": 0.69,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.07
+        }
+      }
+    },
+    {
+      "scenario": "018S_HikariCP_com.zaxxer.hikari.HikariPool_addConnection()",
+      "kind": "no-interference",
+      "elapsedMs": 402,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.24,
+        "probabilities": {
+          "interference": 0.62,
+          "not_interference": 0.38
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.35,
+        "probabilities": {
+          "different_superior_triangle": 0.51,
+          "different_lateral_triangle": 0.35,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.11
+        }
+      }
+    },
+    {
+      "scenario": "019S_quickml_quickdt.experiments.OutOfTimeCrossValidatorRunner_getRandomForestBuilder(int,_int)",
+      "kind": "no-interference",
+      "elapsedMs": 405,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.68,
+        "probabilities": {
+          "interference": 0.84,
+          "not_interference": 0.16
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.39,
+        "probabilities": {
+          "different_superior_triangle": 0.42,
+          "different_lateral_triangle": 0.54,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.03
+        }
+      }
+    },
+    {
+      "scenario": "020S_pushy_com.relayrides.pushy.apns.PushManager_handleConnectionClosure(ApnsConnection_T_)",
+      "kind": "no-interference",
+      "elapsedMs": 398,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.54,
+        "probabilities": {
+          "interference": 0.77,
+          "not_interference": 0.23
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.33,
+        "probabilities": {
+          "different_superior_triangle": 0.39,
+          "different_lateral_triangle": 0.5,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.08
+        }
+      }
+    },
+    {
+      "scenario": "020S_pushy_com.relayrides.pushy.apns.PushManager_handleConnectionFailure(ApnsConnection_T_,_Throwable)",
+      "kind": "no-interference",
+      "elapsedMs": 406,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.56,
+        "probabilities": {
+          "interference": 0.78,
+          "not_interference": 0.22
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.43,
+        "probabilities": {
+          "different_superior_triangle": 0.28,
+          "different_lateral_triangle": 0.57,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.12
+        }
+      }
+    },
+    {
+      "scenario": "021S_java-faker_com.github.javafaker.Faker_Faker(Locale,_Random)",
+      "kind": "no-interference",
+      "elapsedMs": 406,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.66,
+        "probabilities": {
+          "interference": 0.17,
+          "not_interference": 0.83
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.28,
+        "probabilities": {
+          "different_superior_triangle": 0.39,
+          "different_lateral_triangle": 0.14,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.46
+        }
+      }
+    },
+    {
+      "scenario": "022S_swagger-core_io.swagger.jaxrs2.OperationParser_getSchemaFromAnnotation(io.swagger.oas.annotations.media.Schema)",
+      "kind": "no-interference",
+      "elapsedMs": 399,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.36,
+        "probabilities": {
+          "interference": 0.32,
+          "not_interference": 0.68
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.17,
+        "probabilities": {
+          "different_superior_triangle": 0.35,
+          "different_lateral_triangle": 0.38,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.25
+        }
+      }
+    },
+    {
+      "scenario": "023S_cucumber-jvm_cuke4duke.internal.java.JavaLanguage_load(String)",
+      "kind": "no-interference",
+      "elapsedMs": 391,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.3,
+        "probabilities": {
+          "interference": 0.35,
+          "not_interference": 0.65
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.15,
+        "probabilities": {
+          "different_superior_triangle": 0.32,
+          "different_lateral_triangle": 0.36,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.3
+        }
+      }
+    },
+    {
+      "scenario": "024S_dropwizard_io.dropwizard.setup.Bootstrap_Bootstrap(Application_T_)",
+      "kind": "no-interference",
+      "elapsedMs": 387,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.16,
+        "probabilities": {
+          "interference": 0.42,
+          "not_interference": 0.58
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.17,
+        "probabilities": {
+          "different_superior_triangle": 0.35,
+          "different_lateral_triangle": 0.38,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.25
+        }
+      }
+    },
+    {
+      "scenario": "025S_hector_me.prettyprint.cassandra.connection.client.HSaslThriftClient_open()",
+      "kind": "no-interference",
+      "elapsedMs": 413,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.2,
+        "probabilities": {
+          "interference": 0.6,
+          "not_interference": 0.4
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.27,
+        "probabilities": {
+          "different_superior_triangle": 0.41,
+          "different_lateral_triangle": 0.45,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.12
+        }
+      }
+    },
+    {
+      "scenario": "026S_hector_me.prettyprint.cassandra.connection.HConnectionManager_operateWithFailover(Operation_)",
+      "kind": "no-interference",
+      "elapsedMs": 390,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.26,
+        "probabilities": {
+          "interference": 0.37,
+          "not_interference": 0.63
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.27,
+        "probabilities": {
+          "different_superior_triangle": 0.33,
+          "different_lateral_triangle": 0.45,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.2
+        }
+      }
+    },
+    {
+      "scenario": "027S_jenkins_jenkins.slaves.DefaultJnlpSlaveReceiver_handle(String,_JnlpSlaveHandshake)",
+      "kind": "no-interference",
+      "elapsedMs": 403,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.18,
+        "probabilities": {
+          "interference": 0.41,
+          "not_interference": 0.59
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.28,
+        "probabilities": {
+          "different_superior_triangle": 0.46,
+          "different_lateral_triangle": 0.29,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.22
+        }
+      }
+    },
+    {
+      "scenario": "028S_logback_ch.qos.logback.core.rolling.TimeBasedFileNamingAndTriggeringPolicyBase_start()",
+      "kind": "no-interference",
+      "elapsedMs": 390,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.54,
+        "probabilities": {
+          "interference": 0.23,
+          "not_interference": 0.77
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.15,
+        "probabilities": {
+          "different_superior_triangle": 0.3,
+          "different_lateral_triangle": 0.36,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.33
+        }
+      }
+    },
+    {
+      "scenario": "029S_orientdb_com.orientechnologies.orient.core.Orient_startup()",
+      "kind": "no-interference",
+      "elapsedMs": 399,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.56,
+        "probabilities": {
+          "interference": 0.78,
+          "not_interference": 0.22
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.32,
+        "probabilities": {
+          "different_superior_triangle": 0.3,
+          "different_lateral_triangle": 0.49,
+          "equal_superior_triangle": 0.07,
+          "none_above": 0.14
+        }
+      }
+    },
+    {
+      "scenario": "030S_RxJava_rx.internal.operators.OperatorMulticast_connect(Action1_superSubscription_)",
+      "kind": "no-interference",
+      "elapsedMs": 406,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.14,
+        "probabilities": {
+          "interference": 0.57,
+          "not_interference": 0.43
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.4,
+        "probabilities": {
+          "different_superior_triangle": 0.55,
+          "different_lateral_triangle": 0.27,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.16
+        }
+      }
+    },
+    {
+      "scenario": "031S_SimianArmy_com.netflix.simianarmy.basic.BasicSimianArmyContext_BasicSimianArmyContext(String)",
+      "kind": "no-interference",
+      "elapsedMs": 386,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.66,
+        "probabilities": {
+          "interference": 0.17,
+          "not_interference": 0.83
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.35,
+        "probabilities": {
+          "different_superior_triangle": 0.32,
+          "different_lateral_triangle": 0.15,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.51
+        }
+      }
+    },
+    {
+      "scenario": "032S_alluxio_tachyon.hadoop.HdfsFileInputStream_HdfsFileInputStream(TachyonFS,_int,_Path,_Configuration,_int)",
+      "kind": "no-interference",
+      "elapsedMs": 404,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.5,
+        "probabilities": {
+          "interference": 0.25,
+          "not_interference": 0.75
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.12,
+        "probabilities": {
+          "different_superior_triangle": 0.27,
+          "different_lateral_triangle": 0.34,
+          "equal_superior_triangle": 0.07,
+          "none_above": 0.32
+        }
+      }
+    },
+    {
+      "scenario": "033S_voldemort_voldemort.VoldemortClientShell_VoldemortClientShell(ClientConfig,_String,_BufferedReader,_PrintStream,_PrintStream)",
+      "kind": "no-interference",
+      "elapsedMs": 446,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.4,
+        "probabilities": {
+          "interference": 0.3,
+          "not_interference": 0.7
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.33,
+        "probabilities": {
+          "different_superior_triangle": 0.5,
+          "different_lateral_triangle": 0.32,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.17
+        }
+      }
+    },
+    {
+      "scenario": "034S_voldemort_voldemort.server.VoldemortConfig_VoldemortConfig(Props)",
+      "kind": "no-interference",
+      "elapsedMs": 831,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.94,
+        "probabilities": {
+          "interference": 0.03,
+          "not_interference": 0.97
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.85,
+        "probabilities": {
+          "different_superior_triangle": 0.04,
+          "different_lateral_triangle": 0.06,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.89
+        }
+      }
+    },
+    {
+      "scenario": "035S_elasticsearch-river-mongodb_org.elasticsearch.river.mongodb.Indexer_applyAdvancedTransformation(QueueEntry,_String)",
+      "kind": "no-interference",
+      "elapsedMs": 420,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.3,
+        "probabilities": {
+          "interference": 0.65,
+          "not_interference": 0.35
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.36,
+        "probabilities": {
+          "different_superior_triangle": 0.52,
+          "different_lateral_triangle": 0.36,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.1
+        }
+      }
+    },
+    {
+      "scenario": "035S_elasticsearch-river-mongodb_org.elasticsearch.river.mongodb.Indexer_processBlockingQueue(QueueEntry)",
+      "kind": "no-interference",
+      "elapsedMs": 838,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.38,
+        "probabilities": {
+          "interference": 0.69,
+          "not_interference": 0.31
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.33,
+        "probabilities": {
+          "different_superior_triangle": 0.5,
+          "different_lateral_triangle": 0.4,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.08
+        }
+      }
+    },
+    {
+      "scenario": "035S_elasticsearch-river-mongodb_org.elasticsearch.river.mongodb.MongoDBRiverDefinition_parseSettings(String,_String,_RiverSettings,_ScriptService)",
+      "kind": "no-interference",
+      "elapsedMs": 408,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.16,
+        "probabilities": {
+          "interference": 0.58,
+          "not_interference": 0.42
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.32,
+        "probabilities": {
+          "different_superior_triangle": 0.38,
+          "different_lateral_triangle": 0.49,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.11
+        }
+      }
+    },
+    {
+      "scenario": "035S_elasticsearch-river-mongodb_org.elasticsearch.river.mongodb.Slurper_addToStream(Operation,_Timestamp_,_DBObject,_String)",
+      "kind": "no-interference",
+      "elapsedMs": 434,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.58,
+        "probabilities": {
+          "interference": 0.21,
+          "not_interference": 0.79
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.17,
+        "probabilities": {
+          "different_superior_triangle": 0.38,
+          "different_lateral_triangle": 0.27,
+          "equal_superior_triangle": 0.04,
+          "none_above": 0.31
+        }
+      }
+    },
+    {
+      "scenario": "035S_elasticsearch-river-mongodb_org.elasticsearch.river.mongodb.Slurper_run()",
+      "kind": "no-interference",
+      "elapsedMs": 402,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.54,
+        "probabilities": {
+          "interference": 0.23,
+          "not_interference": 0.77
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.24,
+        "probabilities": {
+          "different_superior_triangle": 0.31,
+          "different_lateral_triangle": 0.25,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.43
+        }
+      }
+    },
+    {
+      "scenario": "036S_elasticsearch_org.elasticsearch.common.settings.ClusterSettings_BUILT_IN_CLUSTER_SETTINGS",
+      "kind": "no-interference",
+      "elapsedMs": 418,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0,
+        "probabilities": {
+          "interference": 0.5,
+          "not_interference": 0.5
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.47,
+        "probabilities": {
+          "different_superior_triangle": 0.6,
+          "different_lateral_triangle": 0.18,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.21
+        }
+      }
+    },
+    {
+      "scenario": "036S_elasticsearch_org.elasticsearch.test.ESSingleNodeTestCase_newNode()",
+      "kind": "no-interference",
+      "elapsedMs": 393,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.32,
+        "probabilities": {
+          "interference": 0.34,
+          "not_interference": 0.66
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.2,
+        "probabilities": {
+          "different_superior_triangle": 0.4,
+          "different_lateral_triangle": 0.24,
+          "equal_superior_triangle": 0.06,
+          "none_above": 0.3
+        }
+      }
+    },
+    {
+      "scenario": "037S_elasticsearch_org.elasticsearch.rest.action.cat.RestIndicesAction_getTableWithHeader(RestRequest)",
+      "kind": "no-interference",
+      "elapsedMs": 411,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.36,
+        "probabilities": {
+          "interference": 0.68,
+          "not_interference": 0.32
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.28,
+        "probabilities": {
+          "different_superior_triangle": 0.4,
+          "different_lateral_triangle": 0.46,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.12
+        }
+      }
+    },
+    {
+      "scenario": "037S_elasticsearch_org.elasticsearch.rest.action.cat.RestNodesAction_getTableWithHeader(RestRequest)",
+      "kind": "no-interference",
+      "elapsedMs": 791,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.3,
+        "probabilities": {
+          "interference": 0.65,
+          "not_interference": 0.35
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.27,
+        "probabilities": {
+          "different_superior_triangle": 0.45,
+          "different_lateral_triangle": 0.38,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.15
+        }
+      }
+    },
+    {
+      "scenario": "037S_elasticsearch_org.elasticsearch.rest.action.cat.RestShardsAction_getTableWithHeader(RestRequest)",
+      "kind": "no-interference",
+      "elapsedMs": 400,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.16,
+        "probabilities": {
+          "interference": 0.58,
+          "not_interference": 0.42
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.21,
+        "probabilities": {
+          "different_superior_triangle": 0.37,
+          "different_lateral_triangle": 0.41,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.2
+        }
+      }
+    },
+    {
+      "scenario": "040S_libgdx_com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application_newWindow(ApplicationListener,_Lwjgl3WindowConfiguration)_",
+      "kind": "no-interference",
+      "elapsedMs": 387,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.92,
+        "probabilities": {
+          "interference": 0.04,
+          "not_interference": 0.96
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.77,
+        "probabilities": {
+          "different_superior_triangle": 0.09,
+          "different_lateral_triangle": 0.07,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.83
+        }
+      }
+    },
+    {
+      "scenario": "040S_libgdx_com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration_copy(Lwjgl3ApplicationConfiguration)_",
+      "kind": "no-interference",
+      "elapsedMs": 809,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.94,
+        "probabilities": {
+          "interference": 0.03,
+          "not_interference": 0.97
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.88,
+        "probabilities": {
+          "different_superior_triangle": 0.03,
+          "different_lateral_triangle": 0.06,
+          "equal_superior_triangle": 0,
+          "none_above": 0.91
+        }
+      }
+    },
+    {
+      "scenario": "042S_RxJava_rx.concurrency.TestScheduler_triggerActions(long)",
+      "kind": "no-interference",
+      "elapsedMs": 850,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.24,
+        "probabilities": {
+          "interference": 0.62,
+          "not_interference": 0.38
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.19,
+        "probabilities": {
+          "different_superior_triangle": 0.23,
+          "different_lateral_triangle": 0.39,
+          "equal_superior_triangle": 0.08,
+          "none_above": 0.3
+        }
+      }
+    },
+    {
+      "scenario": "048S_hector_me.prettyprint.cassandra.connection.client.HKerberosThriftClient_open()",
+      "kind": "no-interference",
+      "elapsedMs": 404,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.44,
+        "probabilities": {
+          "interference": 0.28,
+          "not_interference": 0.72
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.28,
+        "probabilities": {
+          "different_superior_triangle": 0.46,
+          "different_lateral_triangle": 0.31,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.21
+        }
+      }
+    },
+    {
+      "scenario": "048S_hector_me.prettyprint.cassandra.connection.client.HThriftClient_open()",
+      "kind": "no-interference",
+      "elapsedMs": 407,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.14,
+        "probabilities": {
+          "interference": 0.43,
+          "not_interference": 0.57
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.33,
+        "probabilities": {
+          "different_superior_triangle": 0.5,
+          "different_lateral_triangle": 0.28,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.2
+        }
+      }
+    },
+    {
+      "scenario": "050S_titan_com.thinkaurelius.titan.graphdb.transaction.StandardTitanTx_StandardTitanTx(StandardTitanGraph,_TransactionConfiguration,_BackendTransaction)",
+      "kind": "no-interference",
+      "elapsedMs": 1194,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.82,
+        "probabilities": {
+          "interference": 0.09,
+          "not_interference": 0.91
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.69,
+        "probabilities": {
+          "different_superior_triangle": 0.14,
+          "different_lateral_triangle": 0.08,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.77
+        }
+      }
+    },
+    {
+      "scenario": "051S_MPAndroidChart_com.xxmassdeveloper.mpchartexample.fragments.SimpleFragment_generateScatterData(int,_float,_int)",
+      "kind": "no-interference",
+      "elapsedMs": 388,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.56,
+        "probabilities": {
+          "interference": 0.78,
+          "not_interference": 0.22
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.32,
+        "probabilities": {
+          "different_superior_triangle": 0.49,
+          "different_lateral_triangle": 0.45,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.05
+        }
+      }
+    },
+    {
+      "scenario": "051S_MPAndroidChart_com.xxmassdeveloper.mpchartexample.ScatterChartActivity_onCreate(Bundle)",
+      "kind": "no-interference",
+      "elapsedMs": 410,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.18,
+        "probabilities": {
+          "interference": 0.41,
+          "not_interference": 0.59
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.44,
+        "probabilities": {
+          "different_superior_triangle": 0.18,
+          "different_lateral_triangle": 0.58,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.21
+        }
+      }
+    },
+    {
+      "scenario": "051S_MPAndroidChart_com.xxmassdeveloper.mpchartexample.ScatterChartActivity_onProgressChanged(SeekBar,_int,_boolean)",
+      "kind": "no-interference",
+      "elapsedMs": 2014,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.4,
+        "probabilities": {
+          "interference": 0.7,
+          "not_interference": 0.3
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.37,
+        "probabilities": {
+          "different_superior_triangle": 0.4,
+          "different_lateral_triangle": 0.53,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.05
+        }
+      }
+    },
+    {
+      "scenario": "052S_MPAndroidChart_com.xxmassdeveloper.mpchartexample.LineChartActivity1_onCreate(Bundle)",
+      "kind": "no-interference",
+      "elapsedMs": 790,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.72,
+        "probabilities": {
+          "interference": 0.86,
+          "not_interference": 0.14
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.37,
+        "probabilities": {
+          "different_superior_triangle": 0.4,
+          "different_lateral_triangle": 0.53,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.06
+        }
+      }
+    },
+    {
+      "scenario": "052S_MPAndroidChart_com.xxmassdeveloper.mpchartexample.LineChartActivity2_onCreate(Bundle)",
+      "kind": "no-interference",
+      "elapsedMs": 406,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.08,
+        "probabilities": {
+          "interference": 0.54,
+          "not_interference": 0.46
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.2,
+        "probabilities": {
+          "different_superior_triangle": 0.4,
+          "different_lateral_triangle": 0.35,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.23
+        }
+      }
+    },
+    {
+      "scenario": "052S_MPAndroidChart_com.xxmassdeveloper.mpchartexample.RadarChartActivitry_onCreate(Bundle)",
+      "kind": "no-interference",
+      "elapsedMs": 413,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.38,
+        "probabilities": {
+          "interference": 0.31,
+          "not_interference": 0.69
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.28,
+        "probabilities": {
+          "different_superior_triangle": 0.28,
+          "different_lateral_triangle": 0.46,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.24
+        }
+      }
+    },
+    {
+      "scenario": "052S_MPAndroidChart_com.xxmassdeveloper.mpchartexample.StackedBarActivityNegative_onCreate(Bundle)",
+      "kind": "no-interference",
+      "elapsedMs": 402,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.5,
+        "probabilities": {
+          "interference": 0.75,
+          "not_interference": 0.25
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.36,
+        "probabilities": {
+          "different_superior_triangle": 0.37,
+          "different_lateral_triangle": 0.52,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.09
+        }
+      }
+    },
+    {
+      "scenario": "056S_MPAndroidChart_com.github.mikephil.charting.renderer.PieChartRenderer_drawData(Canvas)",
+      "kind": "no-interference",
+      "elapsedMs": 791,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.32,
+        "probabilities": {
+          "interference": 0.66,
+          "not_interference": 0.34
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.32,
+        "probabilities": {
+          "different_superior_triangle": 0.49,
+          "different_lateral_triangle": 0.39,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.1
+        }
+      }
+    },
+    {
+      "scenario": "058S_elasticsearch_org.elasticsearch.action.delete.TransportDeleteAction_executeDeleteRequestOnPrimary(DeleteRequest,_IndexShard)",
+      "kind": "no-interference",
+      "elapsedMs": 403,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.4,
+        "probabilities": {
+          "interference": 0.7,
+          "not_interference": 0.3
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.24,
+        "probabilities": {
+          "different_superior_triangle": 0.43,
+          "different_lateral_triangle": 0.35,
+          "equal_superior_triangle": 0.05,
+          "none_above": 0.17
+        }
+      }
+    },
+    {
+      "scenario": "058S_elasticsearch_org.elasticsearch.action.DocWriteResponse_readFrom(StreamInput)",
+      "kind": "no-interference",
+      "elapsedMs": 386,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.74,
+        "probabilities": {
+          "interference": 0.13,
+          "not_interference": 0.87
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.77,
+        "probabilities": {
+          "different_superior_triangle": 0.08,
+          "different_lateral_triangle": 0.08,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.83
+        }
+      }
+    },
+    {
+      "scenario": "058S_elasticsearch_org.elasticsearch.action.DocWriteResponse_toXContent(XContentBuilder,_Params)",
+      "kind": "no-interference",
+      "elapsedMs": 804,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.74,
+        "probabilities": {
+          "interference": 0.13,
+          "not_interference": 0.87
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.21,
+        "probabilities": {
+          "different_superior_triangle": 0.41,
+          "different_lateral_triangle": 0.2,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.37
+        }
+      }
+    },
+    {
+      "scenario": "058S_elasticsearch_org.elasticsearch.action.DocWriteResponse_writeTo(StreamOutput)",
+      "kind": "no-interference",
+      "elapsedMs": 404,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.84,
+        "probabilities": {
+          "interference": 0.08,
+          "not_interference": 0.92
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.71,
+        "probabilities": {
+          "different_superior_triangle": 0.09,
+          "different_lateral_triangle": 0.12,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.78
+        }
+      }
+    },
+    {
+      "scenario": "058S_elasticsearch_org.elasticsearch.action.index.TransportIndexAction_executeIndexRequestOnPrimary(IndexRequest,_IndexShard,_MappingUpdatedAction)",
+      "kind": "no-interference",
+      "elapsedMs": 393,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.12,
+        "probabilities": {
+          "interference": 0.44,
+          "not_interference": 0.56
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.17,
+        "probabilities": {
+          "different_superior_triangle": 0.38,
+          "different_lateral_triangle": 0.36,
+          "equal_superior_triangle": 0.05,
+          "none_above": 0.21
+        }
+      }
+    },
+    {
+      "scenario": "058S_elasticsearch_org.elasticsearch.action.support.replication.ReplicationOperation_execute()",
+      "kind": "no-interference",
+      "elapsedMs": 399,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.26,
+        "probabilities": {
+          "interference": 0.63,
+          "not_interference": 0.37
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.36,
+        "probabilities": {
+          "different_superior_triangle": 0.35,
+          "different_lateral_triangle": 0.52,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.1
+        }
+      }
+    },
+    {
+      "scenario": "058S_elasticsearch_org.elasticsearch.action.support.replication.ReplicationOperationTests_testReplication()",
+      "kind": "no-interference",
+      "elapsedMs": 430,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.46,
+        "probabilities": {
+          "interference": 0.27,
+          "not_interference": 0.73
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.16,
+        "probabilities": {
+          "different_superior_triangle": 0.37,
+          "different_lateral_triangle": 0.24,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.37
+        }
+      }
+    },
+    {
+      "scenario": "058S_elasticsearch_org.elasticsearch.action.support.replication.TransportReplicationAction_doRun()",
+      "kind": "no-interference",
+      "elapsedMs": 824,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.24,
+        "probabilities": {
+          "interference": 0.62,
+          "not_interference": 0.38
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.44,
+        "probabilities": {
+          "different_superior_triangle": 0.58,
+          "different_lateral_triangle": 0.29,
+          "equal_superior_triangle": 0.04,
+          "none_above": 0.09
+        }
+      }
+    },
+    {
+      "scenario": "058S_elasticsearch_org.elasticsearch.action.update.TransportUpdateAction_shardOperation(UpdateRequest,_ActionListener_UpdateResponse_,_int)",
+      "kind": "no-interference",
+      "elapsedMs": 405,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.56,
+        "probabilities": {
+          "interference": 0.78,
+          "not_interference": 0.22
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.29,
+        "probabilities": {
+          "different_superior_triangle": 0.47,
+          "different_lateral_triangle": 0.4,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.1
+        }
+      }
+    },
+    {
+      "scenario": "058S_elasticsearch_org.elasticsearch.cluster.metadata.MetaDataCreateIndexService_createIndex(CreateIndexClusterStateUpdateRequest",
+      "kind": "no-interference",
+      "elapsedMs": 409,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.36,
+        "probabilities": {
+          "interference": 0.68,
+          "not_interference": 0.32
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.36,
+        "probabilities": {
+          "different_superior_triangle": 0.52,
+          "different_lateral_triangle": 0.35,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.1
+        }
+      }
+    },
+    {
+      "scenario": "058S_elasticsearch_org.elasticsearch.common.settings.IndexScopedSettings_BUILT_IN_INDEX_SETTINGS",
+      "kind": "no-interference",
+      "elapsedMs": 405,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.34,
+        "probabilities": {
+          "interference": 0.33,
+          "not_interference": 0.67
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.43,
+        "probabilities": {
+          "different_superior_triangle": 0.57,
+          "different_lateral_triangle": 0.15,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.27
+        }
+      }
+    },
+    {
+      "scenario": "058S_elasticsearch_org.elasticsearch.index.engine.InternalEngine_InternalEngine(EngineConfig)_left-right-lines",
+      "kind": "no-interference",
+      "elapsedMs": 395,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.8,
+        "probabilities": {
+          "interference": 0.1,
+          "not_interference": 0.9
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.56,
+        "probabilities": {
+          "different_superior_triangle": 0.16,
+          "different_lateral_triangle": 0.16,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.67
+        }
+      }
+    },
+    {
+      "scenario": "058S_elasticsearch_org.elasticsearch.index.engine.InternalEngineTests_testRecoverFromForeignTranslog()",
+      "kind": "no-interference",
+      "elapsedMs": 417,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.64,
+        "probabilities": {
+          "interference": 0.18,
+          "not_interference": 0.82
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.47,
+        "probabilities": {
+          "different_superior_triangle": 0.23,
+          "different_lateral_triangle": 0.16,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.6
+        }
+      }
+    },
+    {
+      "scenario": "058S_elasticsearch_org.elasticsearch.index.IndexSettings_IndexSettings(IndexMetaData,_Settings,_Predicate_String_,_IndexScopedSettings)",
+      "kind": "no-interference",
+      "elapsedMs": 395,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.9,
+        "probabilities": {
+          "interference": 0.05,
+          "not_interference": 0.95
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.83,
+        "probabilities": {
+          "different_superior_triangle": 0.08,
+          "different_lateral_triangle": 0.04,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.87
+        }
+      }
+    },
+    {
+      "scenario": "061S_fitnesse_fitnesse.testsystems.slim.tables.SlimTableFactory_SlimTableFactory()",
+      "kind": "no-interference",
+      "elapsedMs": 405,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.92,
+        "probabilities": {
+          "interference": 0.04,
+          "not_interference": 0.96
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.53,
+        "probabilities": {
+          "different_superior_triangle": 0.27,
+          "different_lateral_triangle": 0.07,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.65
+        }
+      }
+    },
+    {
+      "scenario": "061S_fitnesse_fitnesse.testsystems.slim.tables.SlimTableFactoryTest_setUp()",
+      "kind": "no-interference",
+      "elapsedMs": 399,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.9,
+        "probabilities": {
+          "interference": 0.05,
+          "not_interference": 0.95
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.57,
+        "probabilities": {
+          "different_superior_triangle": 0.2,
+          "different_lateral_triangle": 0.11,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.68
+        }
+      }
+    },
+    {
+      "scenario": "062S_cloud-slang_io.cloudslang.lang.api.SlangImpl_getAllEventTypes()",
+      "kind": "no-interference",
+      "elapsedMs": 386,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.02,
+        "probabilities": {
+          "interference": 0.49,
+          "not_interference": 0.51
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.65,
+        "probabilities": {
+          "different_superior_triangle": 0.74,
+          "different_lateral_triangle": 0.17,
+          "equal_superior_triangle": 0,
+          "none_above": 0.09
+        }
+      }
+    },
+    {
+      "scenario": "062S_cloud-slang_io.cloudslang.lang.api.SlangImplTest_ALL_EVENTS_SIZE",
+      "kind": "no-interference",
+      "elapsedMs": 395,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.82,
+        "probabilities": {
+          "interference": 0.91,
+          "not_interference": 0.09
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.39,
+        "probabilities": {
+          "different_superior_triangle": 0.54,
+          "different_lateral_triangle": 0.45,
+          "equal_superior_triangle": 0,
+          "none_above": 0.01
+        }
+      }
+    },
+    {
+      "scenario": "064S_spring-boot_org.springframework.boot.autoconfigure.logging.AutoConfigurationReportLoggingInitializer_logAutoConfigurationReport(boolean)",
+      "kind": "no-interference",
+      "elapsedMs": 2490,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.08,
+        "probabilities": {
+          "interference": 0.54,
+          "not_interference": 0.46
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.27,
+        "probabilities": {
+          "different_superior_triangle": 0.45,
+          "different_lateral_triangle": 0.39,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.14
+        }
+      }
+    },
+    {
+      "scenario": "065S_spring-boot_org.springframework.boot.jta.atomikos.AtomikosProperties_asProperties()",
+      "kind": "no-interference",
+      "elapsedMs": 803,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.02,
+        "probabilities": {
+          "interference": 0.49,
+          "not_interference": 0.51
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.36,
+        "probabilities": {
+          "different_superior_triangle": 0.32,
+          "different_lateral_triangle": 0.52,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.14
+        }
+      }
+    },
+    {
+      "scenario": "065S_spring-boot_org.springframework.boot.jta.atomikos.AtomikosPropertiesTests_testDefaultProperties()",
+      "kind": "no-interference",
+      "elapsedMs": 402,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.6,
+        "probabilities": {
+          "interference": 0.8,
+          "not_interference": 0.2
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.32,
+        "probabilities": {
+          "different_superior_triangle": 0.49,
+          "different_lateral_triangle": 0.45,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.04
+        }
+      }
+    },
+    {
+      "scenario": "065S_spring-boot_org.springframework.boot.jta.atomikos.AtomikosPropertiesTests_testProperties()",
+      "kind": "no-interference",
+      "elapsedMs": 621,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.18,
+        "probabilities": {
+          "interference": 0.59,
+          "not_interference": 0.41
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.27,
+        "probabilities": {
+          "different_superior_triangle": 0.43,
+          "different_lateral_triangle": 0.45,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.1
+        }
+      }
+    },
+    {
+      "scenario": "066S_spring-boot_org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory_customizeConnector(Connector)",
+      "kind": "no-interference",
+      "elapsedMs": 1027,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.5,
+        "probabilities": {
+          "interference": 0.25,
+          "not_interference": 0.75
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.31,
+        "probabilities": {
+          "different_superior_triangle": 0.22,
+          "different_lateral_triangle": 0.27,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.48
+        }
+      }
+    },
+    {
+      "scenario": "067S_spring-boot_org.springframework.boot.autoconfigure.mongo.MongoProperties_builder(MongoClientOptions)",
+      "kind": "no-interference",
+      "elapsedMs": 1921,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.88,
+        "probabilities": {
+          "interference": 0.06,
+          "not_interference": 0.94
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.72,
+        "probabilities": {
+          "different_superior_triangle": 0.12,
+          "different_lateral_triangle": 0.09,
+          "equal_superior_triangle": 0,
+          "none_above": 0.79
+        }
+      }
+    },
+    {
+      "scenario": "068S_spring-boot_org.springframework.boot.context.web.SpringBootServletInitializer_createRootApplicationContext(ServletContext)",
+      "kind": "no-interference",
+      "elapsedMs": 435,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.44,
+        "probabilities": {
+          "interference": 0.28,
+          "not_interference": 0.72
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.2,
+        "probabilities": {
+          "different_superior_triangle": 0.4,
+          "different_lateral_triangle": 0.32,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.26
+        }
+      }
+    },
+    {
+      "scenario": "069S_spring-boot_org.springframework.boot.context.web.SpringBootServletInitializer_createRootApplicationContext(ServletContext)",
+      "kind": "no-interference",
+      "elapsedMs": 855,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.68,
+        "probabilities": {
+          "interference": 0.16,
+          "not_interference": 0.84
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.16,
+        "probabilities": {
+          "different_superior_triangle": 0.37,
+          "different_lateral_triangle": 0.28,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.34
+        }
+      }
+    },
+    {
+      "scenario": "070S_spring-boot_org.springframework.boot.autoconfigure.cache.RedisCacheConfiguration_cacheManager(RedisTemplate_Object,Object_)",
+      "kind": "no-interference",
+      "elapsedMs": 803,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.26,
+        "probabilities": {
+          "interference": 0.63,
+          "not_interference": 0.37
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.29,
+        "probabilities": {
+          "different_superior_triangle": 0.47,
+          "different_lateral_triangle": 0.37,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.13
+        }
+      }
+    },
+    {
+      "scenario": "071_strom_ org.apache.storm.kafka.spout.KafkaSpout_emitTupleIfNotEmitted(ConsumerRecord) ",
+      "kind": "no-interference",
+      "elapsedMs": 405,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.5,
+        "probabilities": {
+          "interference": 0.75,
+          "not_interference": 0.25
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.33,
+        "probabilities": {
+          "different_superior_triangle": 0.41,
+          "different_lateral_triangle": 0.5,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.06
+        }
+      }
+    },
+    {
+      "scenario": "072_eureka_com.netflix.appinfo.ApplicationInfoManager_constructor()",
+      "kind": "no-interference",
+      "elapsedMs": 407,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.52,
+        "probabilities": {
+          "interference": 0.24,
+          "not_interference": 0.76
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.36,
+        "probabilities": {
+          "different_superior_triangle": 0.23,
+          "different_lateral_triangle": 0.21,
+          "equal_superior_triangle": 0.04,
+          "none_above": 0.52
+        }
+      }
+    },
+    {
+      "scenario": "073_jooq_org.jooq.impl.DSL_coalesce(Field)",
+      "kind": "no-interference",
+      "elapsedMs": 404,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.5,
+        "probabilities": {
+          "interference": 0.75,
+          "not_interference": 0.25
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.48,
+        "probabilities": {
+          "different_superior_triangle": 0.24,
+          "different_lateral_triangle": 0.61,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.14
+        }
+      }
+    },
+    {
+      "scenario": "074_atmosphere_org.atmosphere.cpr.AtmosphereConfig_constructor()",
+      "kind": "no-interference",
+      "elapsedMs": 850,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.32,
+        "probabilities": {
+          "interference": 0.34,
+          "not_interference": 0.66
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.27,
+        "probabilities": {
+          "different_superior_triangle": 0.45,
+          "different_lateral_triangle": 0.22,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.3
+        }
+      }
+    },
+    {
+      "scenario": "075_spring-boot _org.springframework.boot.loader.archive.ExplodedArchive_getUrl()",
+      "kind": "no-interference",
+      "elapsedMs": 829,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.54,
+        "probabilities": {
+          "interference": 0.77,
+          "not_interference": 0.23
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.49,
+        "probabilities": {
+          "different_superior_triangle": 0.62,
+          "different_lateral_triangle": 0.31,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.04
+        }
+      }
+    },
+    {
+      "scenario": "076_spring_boot_org.springframework.boot.loader.archive.ExplodedArchiveTests_getUrl()",
+      "kind": "no-interference",
+      "elapsedMs": 408,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.08,
+        "probabilities": {
+          "interference": 0.54,
+          "not_interference": 0.46
+        }
+      },
+      "interference": {
+        "choice": "different_superior_triangle",
+        "confidence": 0.15,
+        "probabilities": {
+          "different_superior_triangle": 0.36,
+          "different_lateral_triangle": 0.27,
+          "equal_superior_triangle": 0.05,
+          "none_above": 0.32
+        }
+      }
+    },
+    {
+      "scenario": "077_activiti_org.activiti.engine.impl.bpmn.behavior.UserTaskActivityBehavior_execute(ActivityExecution)",
+      "kind": "no-interference",
+      "elapsedMs": 191,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.84,
+        "probabilities": {
+          "interference": 0.08,
+          "not_interference": 0.92
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.69,
+        "probabilities": {
+          "different_superior_triangle": 0.1,
+          "different_lateral_triangle": 0.12,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.77
+        }
+      }
+    }
+  ]
+}

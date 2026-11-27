@@ -1,0 +1,31 @@
+{
+  "dataset": "no-interference_reduced_mergedataset",
+  "kind": "no-interference",
+  "variant": "v3_slice",
+  "clean": false,
+  "records": [
+    {
+      "scenario": "073_jooq_org.jooq.impl.DSL_coalesce(Field)",
+      "kind": "no-interference",
+      "elapsedMs": 361,
+      "conflict": {
+        "choice": "interference",
+        "confidence": 0.92,
+        "probabilities": {
+          "interference": 0.96,
+          "not_interference": 0.04
+        }
+      },
+      "interference": {
+        "choice": "different_lateral_triangle",
+        "confidence": 0.61,
+        "probabilities": {
+          "different_superior_triangle": 0.27,
+          "different_lateral_triangle": 0.71,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.01
+        }
+      }
+    }
+  ]
+}

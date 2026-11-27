@@ -1,0 +1,15 @@
+.DS_Store
+.env
+node_modules/
+__pycache__/
+experimento/.replica/
+experimento/results/replica/
+experimento/results/pro-3sat/
+apresentacao/*.aux
+apresentacao/*.bbl
+apresentacao/*.blg
+apresentacao/*.log
+apresentacao/*.nav
+apresentacao/*.out
+apresentacao/*.snm
+apresentacao/*.toc
