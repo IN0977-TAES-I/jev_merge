@@ -1,0 +1,549 @@
+%% Apresentação IN0977 -- Richardson Bruno e Igor Lima
+%% Baseada no modelo de slides abnTeX2 (Fábio Rodrigues Silva) usado pelo grupo
+%% do Prof. Paulo Borba. Licença do modelo: LPPL 1.3.
+%% Compilar com pdfLaTeX (padrão do Overleaf) ou XeLaTeX.
+
+\documentclass[aspectratio=169]{beamer}
+% Para ver as notas do apresentador, descomente uma das linhas abaixo:
+% \setbeameroption{show notes}
+% \setbeameroption{show notes on second screen=right}
+
+\usetheme{CambridgeUS}
+\usecolortheme{default}
+\usefonttheme[onlymath]{serif}
+
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{alerted text}{fg=red}
+\setbeamercolor{author}{fg=black}
+\setbeamercolor{institute}{fg=black}
+\setbeamercolor{date}{fg=black}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamercolor{framesubtitle}{fg=black}
+\setbeamercolor{block title}{bg=black, fg=white}
+\setbeamercolor{block body}{bg=white, fg=black}
+
+\usepackage[alf]{abntex2cite}
+\usepackage[brazil]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{txfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,babel}
+
+% ------------------------------------------------------------------
+% FONTE 32
+% Um slide Beamer 16:9 mede 160 mm; um slide de PowerPoint 16:9 mede
+% 338,7 mm. Logo, 32 pt projetados = 32 * 160/338,7 = 15,12 pt aqui.
+% Todos os tamanhos menores são elevados a esse mínimo.
+% ------------------------------------------------------------------
+\newcommand{\fonteminima}{\fontsize{15.2}{18.4}\selectfont}
+\renewcommand{\normalsize}{\fonteminima}
+\renewcommand{\small}{\fonteminima}
+\renewcommand{\footnotesize}{\fonteminima}
+\renewcommand{\scriptsize}{\fonteminima}
+\renewcommand{\tiny}{\fonteminima}
+\renewcommand{\large}{\fontsize{17}{20}\selectfont}
+\AtBeginDocument{\normalsize}
+% o ambiente de referências define o próprio tamanho; forçamos o mínimo
+\AtBeginDocument{\apptocmd{\thebibliography}{\renewcommand{\footnotesize}{\fonteminima}%
+  \renewcommand{\scriptsize}{\fonteminima}\renewcommand{\small}{\fonteminima}\fonteminima}{}{}}
+
+\setbeamersize{text margin left=6mm, text margin right=6mm}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamerfont{title}{size=\large, series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize, series=\bfseries}
+\setbeamerfont{itemize/enumerate subbody}{size=\normalsize}
+\setbeamertemplate{footline}[frame number]
+\setbeamerfont{footline}{size=\normalsize}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{bibliography item}{}
+\setbeamerfont{bibliography entry author}{size=\normalsize}
+\setbeamerfont{bibliography entry title}{size=\normalsize}
+\setbeamerfont{bibliography entry location}{size=\normalsize}
+\setbeamerfont{bibliography entry note}{size=\normalsize}
+% sem sombra nos blocos: a sombra quebra no XeLaTeX
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% Cores de apoio (tema CambridgeUS)
+\definecolor{vinho}{RGB}{145,18,28}
+\colorlet{apoio}{black!28}
+\colorlet{fundo}{black!6}
+
+\newcommand{\dest}[1]{\textbf{\color{vinho}#1}}
+\newcommand{\fonte}[1]{\par\vspace{1.5mm}{\color{black!75}#1}}
+
+% Caixa escura para trechos de código
+\newenvironment{codigo}
+  {\begin{beamercolorbox}[wd=\linewidth, sep=1.5mm, rounded=true]{codigo}\ttfamily\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}}
+  {\end{beamercolorbox}}
+\setbeamercolor{codigo}{bg=fundo, fg=black}
+
+\pgfplotsset{
+  % definido no preâmbulo: o sinal # não pode ficar dentro de um frame
+  legenda quadrada/.style={
+    legend image code/.code={\draw[##1] (0mm,-1mm) rectangle (3mm,2mm);}},
+  base/.style={
+    tick label style={font=\normalsize},
+    label style={font=\normalsize},
+    legend style={font=\normalsize, draw=none, fill=none},
+    /pgf/number format/use comma,
+  }
+}
+
+% ------------------------------------------------------------------
+\title{JEV como Classificador de Interferência para Detecção de Conflitos Semânticos}
+\author{Richardson Bruno da Silva Andrade \\ Igor de Lima}
+\institute{Orientador: Prof. Dr. Paulo Borba}
+\date{IN0977 $\cdot$ \today}
+
+\begin{document}
+
+% =============================== CAPA ==============================
+\begin{frame}[plain]
+\centering
+\begin{tabular}{@{}ccc@{}}
+  \raisebox{-.5\height}{\includegraphics[height=15mm]{res/ufpe.png}} &
+  \begin{tabular}{c}
+    \textbf{Universidade Federal de Pernambuco -- UFPE}\\
+    \textbf{Centro de Informática -- CIn}
+  \end{tabular} &
+  \raisebox{-.5\height}{\includegraphics[height=15mm]{res/cin.png}}
+\end{tabular}
+
+\vspace{5mm}
+{\usebeamerfont{title}\color{vinho}\inserttitle\par}
+\vspace{5mm}
+\insertauthor\par
+\vspace{3mm}
+\insertinstitute\par
+\vspace{2mm}
+\insertdate
+\note{Apresentar a dupla, a disciplina e o orientador. Pergunta condutora: um
+juiz rápido consegue detectar interferência em merges? \textbf{15 s (0:15)}}
+\end{frame}
+
+% ============================= SUMÁRIO =============================
+\begin{frame}{Sumário}
+\tableofcontents
+\note{Mostrar o caminho em uma frase. \textbf{10 s (0:25)}}
+\end{frame}
+
+% ============================ CONTEXTO =============================
+\section{Contexto}
+\begin{frame}{Contexto}
+\begin{itemize}
+
+    \item \textbf{Conflito Semântico} - comportamento inesperado
+    \item Os tipos de conflito semântico:
+             \begin{itemize}
+                \item \textbf{Estáticos} (Build) - tempo de \textit{compilação}
+                     \begin{itemize}
+                    \item Erros de estrutura ou depedências de código
+                    
+                \end{itemize}
+                \item \textbf{Dinâmicos} (Teste e Produção ) - tempo de \textit{execução} 
+                \begin{itemize}
+                    \item Alterações feitas em A \textbf{afetam um estado de elemento} que é acessado por B 
+                    \item assumir uma invariante de estado que \textbf{não é mais válida} após o merge \cite{oliveira2025deteccao}
+                \end{itemize}
+            \end{itemize}
+ 
+\end{itemize}
+
+    
+\end{frame}
+
+
+\begin{frame}{Exemplo Clássico}
+\begin{figure}
+    \centering
+    
+    \includegraphics[width=.5\textwidth]{img/inteferece_example.png}
+    %\label{fig:my_label}
+    %\citeonline{stojkoska2017review} - Adaptada pelo autor
+     \caption{Exemplo Conflito Semântico, \cite{DBLP:conf/icsm/SilvaBMBM20} }
+    \end{figure}
+   
+
+\end{frame}
+
+\begin{frame}{Contexto}
+\begin{itemize}
+    \item Detecção de conflitos semânticos com análise de atribuição de sobrescrita, \cite{DBLP:conf/sbes/BarbosaBBS22}
+    \item Análise estática para detecção de conflitos semânticos dinâmicos (Confluence, DF, CF,  PDG, OA), \cite{DBLP:journals/ase/JesusBBO26};
+    \item MergeBERT: Resolução de conflitos de mesclagem em programas por meio \textit{transformers} neurais , \cite{DBLP:conf/sigsoft/SvyatkovskiyFGM22}
+    \item MergeGen, encoder-decoder para resolver conflitos de merge, \cite{DBLP:conf/kbse/DongZSLH23}
+ 
+\end{itemize}
+    
+\end{frame}
+
+
+
+
+\section{Problema}
+\begin{frame}{As \textbf{limitações} de análise estática}
+\begin{itemize}
+    \item Exigem ajustes no \textit{build}\item Mapeamento manual no \textit{bytecode}
+    \item Considerável taxas de falsos positivos e falso negativos
+\end{itemize}
+
+    
+\end{frame}
+
+
+
+
+\begin{frame}{\textbf{Limitações} pelos modelos generativos}
+
+
+    \begin{itemize}
+        \item Alucinação
+        \item Limitação de Contexto
+        \item Lapso temporal -> Sobreajuste (\textit{Overfitting })
+        \item Quantidade de Token utilizadas
+        \item Variabilidade das respostas
+        \item Orientado à geração
+    \end{itemize}
+
+    
+\end{frame}
+
+
+
+\section{Solução}
+\begin{frame}{Proposta}
+\begin{itemize}
+    \item Em vez de usar as técnicas de análise estática e  modelos generativos, usamos o modelo de classificação/decisão rápido e leve que usa decisões calibradas probabilísticas
+    \item Ele é mais eficiente e econômico em termos de:
+         \begin{itemize}
+            \item \textbf{processamento}, 
+            \item \textbf{dados de entrada e saída} e 
+            \item  \textbf{tempo de reposta} 
+        \end{itemize}
+    \item nossa proposta é utilizar o JEV (Type-Safe) como classificador de interferência para detectar conflitos semânticos e avaliar seu  desempenho
+
+\end{itemize}
+    
+\end{frame}
+
+\begin{frame}{Análise de Não-Inteferência: comandos não tem efeito em outro grupo}
+\begin{columns}[c]
+\column{0.30\textwidth}
+\centering
+\begin{tikzpicture}[v/.style={circle, fill=black!75, text=white, minimum size=9mm, inner sep=0pt, font=\bfseries\normalsize}]
+  \node[v] (b) at (0,15mm) {B};
+  \node[v] (l) at (-14mm,0) {L};
+  \node[v] (r) at (14mm,0) {R};
+  \node[v, fill=vinho] (m) at (0,-15mm) {M};
+  \draw[very thick, apoio] (b) -- (l) -- (m) -- (r) -- (b);
+\end{tikzpicture}
+
+{\color{black!75}base, left, right, merge}
+\column{0.68\textwidth}
+Há interferência se existe um elemento de estado $x$ tal que:
+\begin{enumerate}
+  \item B, L e R computam valores diferentes
+  \item L (ou R) difere de B e também de M
+  \item B, L e R concordam, mas M difere
+\end{enumerate}
+\vspace{1mm}
+\cite{horwitz1989}
+\end{columns}
+\note{O git integra linhas, não comportamento. Basta uma das três condições;
+elas voltam nos prompts. \textbf{45 s (1:10)}}
+\end{frame}
+
+\begin{frame}{Fluxo}
+\centering
+\begin{tikzpicture}[
+  c/.style={draw=vinho, thick, rounded corners, align=center, text width=39mm, minimum height=22mm, inner sep=1mm},
+  s/.style={-{Latex[length=3mm]}, very thick, black!70}]
+  \node[c] (e) at (0,0) {\textbf{Entrada}\\base, left,\\right, merge};
+  \node[c] (p) at (52mm,0) {\textbf{Preparo}\\código inteiro\\ou recorte};
+  \node[c] (q) at (104mm,0) {\textbf{Prompt}\\state\\questions};
+  \node[c, fill=vinho, text=white] (j) at (104mm,-31mm) {\textbf{Jev}\\modelo de\\decisão via API};
+  \node[c, fill=fundo] (o) at (52mm,-31mm) {\textbf{Saída}\\interfere?, tipo\\e probabilidades};
+  \draw[s] (e) -- (p);
+  \draw[s] (p) -- (q);
+  \draw[s] (q) -- (j);
+  \draw[s] (j) -- (o);
+\end{tikzpicture}
+\note{Entrada, processo e saída da ferramenta. \textbf{30 s (3:55)}}
+\end{frame}
+
+\begin{frame}{Premissas e Limitações}
+\begin{columns}[t]
+\column{0.48\textwidth}
+\begin{block}{Premissas}
+\begin{itemize}
+  \item As 4 versões existem
+  \item Análise de interferência local (método)
+  \item aplicação de limiares sobre as probabilidades, para nã contar com a sorte
+\end{itemize}
+\end{block}
+\column{0.50\textwidth}
+\begin{block}{Limitações}
+\begin{itemize}
+  \item Não explica a decisão
+  \item Limite de tokens: 560 KB foram recusados, o que dificulta ter mais contexto
+  \item Modelo proprietário
+  \item não possível treinar ou fazer \textit{fine-tunning}
+\end{itemize}
+\end{block}
+\end{columns}
+\note{O caso de 560 KB é o cenário 073 antes do recorte.
+\textbf{30 s (6:10)}}
+\end{frame}
+
+% =============================
+
+
+% ============================ AVALIAÇÃO ============================
+\section{Avaliação}
+
+\begin{frame}{Objetivo}
+\begin{block}{}
+Avaliar se o JEV como classificador de interferência detecta conflito  semântico em merges em linguagem Java
+\end{block}
+\vspace{2mm}
+\begin{description}[RQ0]
+  \item[\color{vinho}RQ1] Qual o desempenho em cenários sintéticos e reais?
+  \item[\color{vinho}RQ2] Prompt e contexto melhoram o desempenho?
+  \item[\color{vinho}RQ3] Como se compara à análise estática?
+\end{description}
+\note{Objetivo em uma frase e depois as quatro perguntas.
+\textbf{30 s (6:40)}}
+\end{frame}
+
+\begin{frame}{Design de Avaliação}
+\centering
+\begin{tikzpicture}[
+  c/.style={draw=vinho, thick, rounded corners, align=center, text width=39mm, minimum height=22mm, inner sep=1mm},
+  s/.style={-{Latex[length=3mm]}, very thick, black!70}]
+  \node[c] (d) at (0,0) {\textbf{Datasets}\\Toy (20)\\Mergedataset (111)};
+  \node[c] (p) at (52mm,0) {\textbf{Prompts}\\Basic, Pro,\\Expert, 3SAT};
+  \node[c] (e) at (104mm,0) {\textbf{Execução}\\API do Jev, em\\4 ambientes};
+  \node[c] (r) at (104mm,-31mm) {\textbf{Registro}\\escolha e P\\por cenário};
+  \node[c, fill=fundo] (m) at (52mm,-31mm) {\textbf{Métricas}\\P, R, F1,\\AUC};
+  \draw[s] (d) -- (p);
+  \draw[s] (p) -- (e);
+  \draw[s] (e) -- (r);
+  \draw[s] (r) -- (m);
+
+\end{tikzpicture}
+\note{Ambientes: Colab, máquina do CIn, cliente remoto e local. Ferramentas:
+scripts TypeScript, Slice.java e Python. A ablação usa o prompt Pro.
+\textbf{35 s (7:15)}}
+\end{frame}
+
+\begin{frame}{Conjunto de Dados}
+\centering
+\begin{tabular}{lccc}
+\toprule
+Dataset & Cenários & Com & Sem\\
+\midrule
+Java Toy & 20 & 10 & 10\\
+Mergedataset reduzido & 111 & 17 & 94\\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+\begin{itemize}
+  \item \textbf{Toy:} classes geradas com Qwen; teste barato e balanceado
+  \item \textbf{Real:} merges de projetos Java abertos, com rótulo de interferência local; usado em estudos do grupo \cite{mergedataset}
+\end{itemize}
+\note{O real foi recortado por método para caber no modelo.
+\textbf{40 s (7:55)}}
+\end{frame}
+
+\begin{frame}{Variação dos instruções}
+\setlength{\tabcolsep}{1.5mm}
+\begin{tabular}{@{}p{19mm}>{\raggedright\arraybackslash}p{85mm}p{34mm}@{}}
+\toprule
+Variante & O que o modelo recebe & Como decide\\
+\midrule
+\dest{Basic} & 4 versões + as 3 regras de não interferência em linguagem natural & choice e noul\\
+\dest{Pro} & 4 versões + as 3 regras de não interferência em expressões matemáticas   & choice e noul\\
+%\dest{Expert} & diffs e fatos calculados em código & nota composta\\
+\dest{3SAT} & 4 versões, as 3 regras de não interferência + 3SAT  em expressões matemáticas & choice e noul\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+
+
+\begin{frame}{Prompts}
+\begin{figure}
+    \centering
+    %\caption{Preço de Sensores}
+    \includegraphics[width=0.8\textwidth]{img/basic_state.png}
+    %\label{fig:my_label}
+    %\citeonline{stojkoska2017review} - Adaptada pelo autor
+    \end{figure} 
+    
+\end{frame}
+
+\begin{frame}{Caso Java Toy Dataset}
+\centering
+\begin{table}[htbp]
+\centering
+\caption{Java Toy Dataset}
+\label{tab:comparacao_java_toy_melhor}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Prompt} & \textbf{TP} & \textbf{FN} & \textbf{TN} & \textbf{FP} & \textbf{Acurácia} & \textbf{Precisão} & \textbf{Recall} & \textbf{F1-score} \\
+\midrule
+Basic  & 10 & 0 & 10 & 0 & 1,0000 & 1,0000 & 1,0000 & 1,0000 \\
+Pro    & 10 & 0 & 9  & 1 & 0,9500 & 0,9091 & 1,0000 & 0,9524 \\
+%Expert & 1  & 9 & 10 & 0 & 0,5500 & 1,0000 & 0,1000 & 0,1818 \\
+3SAT   & 10 & 0 & 9  & 1 & 0,9500 & 0,9091 & 1,0000 & 0,9524 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\end{frame}
+
+
+\begin{frame}{Caso MergeDataset}
+\centering
+\begin{table}[htbp]
+\centering
+\caption{ \textit{MergeDataset} }
+\label{tab:comparacao_merge_dataset_melhor}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Prompt} & \textbf{TP} & \textbf{FN} & \textbf{TN} & \textbf{FP} & \textbf{Acurácia} & \textbf{Precisão} & \textbf{Recall} & \textbf{F1-score} \\
+\midrule
+Basic  & 10 & 6  & 17 & 85 & 0,2288 & 0,1053 & 0,6250 & 0,1802 \\
+Pro    & 7  & 10 & 33 & 61 & 0,3604 & 0,1029 & 0,4118 & 0,1647 \\
+%Expert & 1  & 16 & 94 & 0  & 0,8559 & 1,0000 & 0,0588 & 0,1111 \\
+3SAT   & 11 & 6  & 42 & 51 & \textbf{0,4818} & \textbf{0,1774} & \textbf{0,6471} & \textbf{0,2785} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\end{frame}
+
+
+
+
+
+\begin{frame}{O Jev é mais rápido, mas acerta bem menos}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Medida & Análise estática & Jev 3SAT\\
+\midrule
+Precisão & \textbf{0,43} & 0,1774\\
+Recall & 0,60 & \textbf{0,6471}\\
+F1 & \textbf{0,50} & 0,2785\\
+Acurácia & \textbf{0,60} & 0,4818\\
+Tempo mediano & 17,8 s & \textbf{0,2 a 0,4 s}*\\
+\bottomrule
+\end{tabular}
+
+\note{EXP-037 é a execução mais favorável ao Jev em F1. O tempo não foi medido
+nela. 99 unidades contra 110 cenários. \textbf{35 s (13:25)}}
+\end{frame}
+
+% =========================== CONCLUSÕES ============================
+\section{Conclusões}
+
+\begin{frame}{O que pesquisadores podem aprender}
+\begin{itemize}
+  \item Um prompt ajustado teve um ganho em comparação versão inicial
+  \item Pre-processamento é fundamental
+  \item Dados reais tem suas nuances
+  \item tenha sempre em mãos rótulo real (\textit{ground-truth })
+\end{itemize}
+\end{frame}
+
+\begin{frame}{O que desenvolvedores podem aprender}
+\begin{itemize}
+  \item Ainda deve ser prematuro usar o Jev como classificador de interferência para conflitos semânticos para conjunto de dados reais
+  \vspace{2mm}
+  \item Para dados reais, resposta rápida e com probabilidade alta não garante predição correta precisa 
+  
+  
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ameaças à validade: construto e interna}
+\begin{columns}[t]
+\column{0.49\textwidth}
+\begin{block}{Construto}
+\begin{itemize}
+  \item Só interferência local
+  \item Recorte perde contexto
+  \item Há classes predictas que precisam ser revisar
+\end{itemize}
+\end{block}
+\column{0.49\textwidth}
+\begin{block}{Interna}
+\begin{itemize}
+  \item Sincronia da execução dos experimentos
+  \item inconsistência dos conjunto de dados
+  \item necessidade de mudanças durante os experimentos e  maior controle no versionamento
+
+\end{itemize}
+\end{block}
+\end{columns}
+\note{Maior ameaça interna: execuções heterogêneas. \textbf{20 s (14:45)}}
+\end{frame}
+
+\begin{frame}{Ameaças à validade: externa}
+\begin{columns}[t]
+\column{0.49\textwidth}
+\begin{block}{Externa}
+\begin{itemize}
+  \item Só uma linguagem Java e um único modelo proprietário
+  \item Toy pequeno e sintético
+  \item Desbalancemento do mergedataset, 17 casos de inteferência
+\end{itemize}
+\end{block}
+\column{0.49\textwidth}
+\end{columns}
+
+\end{frame}
+
+\begin{frame}{Materiais do estudo}
+Em \href{https://github.com/IN0977-TAES-I}{\texttt{github.com/IN0977-TAES-I}}:
+\begin{itemize}
+  \item \href{https://github.com/IN0977-TAES-I/jev-evaluator}{\texttt{jev-evaluator}}
+  \item \href{https://github.com/IN0977-TAES-I/interference_reduced_mergedataset}{\texttt{interference\_reduced\_mergedataset}}
+  \item \href{https://github.com/IN0977-TAES-I/no-interference_reduced_mergedataset}{\texttt{no-interference\_reduced\_mergedataset}}
+  \item \href{https://github.com/IN0977-TAES-I/interference_qwen_java_toy_dataset}{\texttt{interference\_qwen\_java\_toy\_dataset}}
+  \item \href{https://github.com/IN0977-TAES-I/no-interference_qwen_java_toy_dataset}{\texttt{no-interference\_qwen\_java\_toy\_dataset}}
+\end{itemize}
+\note{Antes de apresentar, publicar Slice.java, os prompts de recorte e os
+resultados da ablação, que ainda estão só localmente. Deixar na tela se
+perguntarem.}
+\end{frame}
+
+\begin{frame}
+\centering
+{\large\bfseries\color{vinho} Obrigado! Perguntas?\par}
+\vspace{8mm}
+Richardson Bruno da Silva Andrade e Igor de Lima
+
+\vspace{8mm}
+\includegraphics[height=24mm]{res/ufpe.png}\hspace{15mm}%
+\includegraphics[height=24mm]{res/cin.png}
+\note{Abrir para perguntas.}
+\end{frame}
+
+% =========================== REFERÊNCIAS ===========================
+\section{Referências}
+
+\begin{frame}[allowframebreaks]{Referências}
+\bibliography{references}
+\end{frame}
+
+\end{document}

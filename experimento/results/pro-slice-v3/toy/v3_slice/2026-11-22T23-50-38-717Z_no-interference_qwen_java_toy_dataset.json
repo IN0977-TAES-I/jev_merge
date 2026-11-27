@@ -1,0 +1,238 @@
+{
+  "dataset": "no-interference_qwen_java_toy_dataset",
+  "kind": "no-interference",
+  "variant": "v3_slice",
+  "clean": false,
+  "records": [
+    {
+      "scenario": "001S",
+      "kind": "no-interference",
+      "elapsedMs": 387,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.84,
+        "probabilities": {
+          "interference": 0.08,
+          "not_interference": 0.92
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.67,
+        "probabilities": {
+          "different_superior_triangle": 0.19,
+          "different_lateral_triangle": 0.05,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.75
+        }
+      }
+    },
+    {
+      "scenario": "002S",
+      "kind": "no-interference",
+      "elapsedMs": 396,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.98,
+        "probabilities": {
+          "interference": 0.01,
+          "not_interference": 0.99
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.97,
+        "probabilities": {
+          "different_superior_triangle": 0.01,
+          "different_lateral_triangle": 0.01,
+          "equal_superior_triangle": 0,
+          "none_above": 0.98
+        }
+      }
+    },
+    {
+      "scenario": "003S",
+      "kind": "no-interference",
+      "elapsedMs": 399,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.98,
+        "probabilities": {
+          "interference": 0.01,
+          "not_interference": 0.99
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.97,
+        "probabilities": {
+          "different_superior_triangle": 0.01,
+          "different_lateral_triangle": 0.01,
+          "equal_superior_triangle": 0,
+          "none_above": 0.98
+        }
+      }
+    },
+    {
+      "scenario": "004S",
+      "kind": "no-interference",
+      "elapsedMs": 785,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.98,
+        "probabilities": {
+          "interference": 0.01,
+          "not_interference": 0.99
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.97,
+        "probabilities": {
+          "different_superior_triangle": 0.01,
+          "different_lateral_triangle": 0.01,
+          "equal_superior_triangle": 0,
+          "none_above": 0.98
+        }
+      }
+    },
+    {
+      "scenario": "005S",
+      "kind": "no-interference",
+      "elapsedMs": 779,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.76,
+        "probabilities": {
+          "interference": 0.12,
+          "not_interference": 0.88
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.51,
+        "probabilities": {
+          "different_superior_triangle": 0.25,
+          "different_lateral_triangle": 0.1,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.63
+        }
+      }
+    },
+    {
+      "scenario": "006S",
+      "kind": "no-interference",
+      "elapsedMs": 391,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.82,
+        "probabilities": {
+          "interference": 0.09,
+          "not_interference": 0.91
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.73,
+        "probabilities": {
+          "different_superior_triangle": 0.09,
+          "different_lateral_triangle": 0.09,
+          "equal_superior_triangle": 0.02,
+          "none_above": 0.8
+        }
+      }
+    },
+    {
+      "scenario": "007S",
+      "kind": "no-interference",
+      "elapsedMs": 1205,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.86,
+        "probabilities": {
+          "interference": 0.07,
+          "not_interference": 0.93
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.85,
+        "probabilities": {
+          "different_superior_triangle": 0.06,
+          "different_lateral_triangle": 0.04,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.89
+        }
+      }
+    },
+    {
+      "scenario": "008S",
+      "kind": "no-interference",
+      "elapsedMs": 421,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.86,
+        "probabilities": {
+          "interference": 0.07,
+          "not_interference": 0.93
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.73,
+        "probabilities": {
+          "different_superior_triangle": 0.13,
+          "different_lateral_triangle": 0.04,
+          "equal_superior_triangle": 0.03,
+          "none_above": 0.8
+        }
+      }
+    },
+    {
+      "scenario": "009S",
+      "kind": "no-interference",
+      "elapsedMs": 805,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.92,
+        "probabilities": {
+          "interference": 0.04,
+          "not_interference": 0.96
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.88,
+        "probabilities": {
+          "different_superior_triangle": 0.03,
+          "different_lateral_triangle": 0.05,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.91
+        }
+      }
+    },
+    {
+      "scenario": "010S",
+      "kind": "no-interference",
+      "elapsedMs": 239,
+      "conflict": {
+        "choice": "not_interference",
+        "confidence": 0.96,
+        "probabilities": {
+          "interference": 0.02,
+          "not_interference": 0.98
+        }
+      },
+      "interference": {
+        "choice": "none_above",
+        "confidence": 0.96,
+        "probabilities": {
+          "different_superior_triangle": 0.01,
+          "different_lateral_triangle": 0.01,
+          "equal_superior_triangle": 0.01,
+          "none_above": 0.97
+        }
+      }
+    }
+  ]
+}
