@@ -13,6 +13,7 @@ ajuda() {
 Uso: replicar <comando> [opções]
 
 Sem chamar a API:
+  resultados                exibe as tabelas da apresentação final (padrão)
   conferir                  recalcula os números da apresentação a partir das respostas brutas
   listar                    lista os cenários que cada execução usaria
 
@@ -63,7 +64,7 @@ executar_3sat() {
     "$saida/v1_faithful/*_${modelo/\{kind\}/no-interference}.json"
 }
 
-comando="${1:-ajuda}"
+comando="${1:-resultados}"
 [ $# -gt 0 ] && shift
 cd "$exp"
 
@@ -71,6 +72,7 @@ TOY='{kind}_qwen_java_toy_dataset'
 MERGE='{kind}_reduced_mergedataset'
 
 case "$comando" in
+  resultados) python3 "$conferir" --tabelas ;;
   conferir) python3 "$conferir" ;;
   listar)
     # --list não chama a API, mas o run.ts exige que a variável exista

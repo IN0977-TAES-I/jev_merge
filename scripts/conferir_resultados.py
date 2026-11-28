@@ -3,6 +3,9 @@
 
 Não chama a API e usa só a biblioteca padrão (Python 3.9+).
 
+  python3 scripts/conferir_resultados.py --tabelas
+      exibe as tabelas da apresentação final
+
   python3 scripts/conferir_resultados.py
       confere todas as linhas das tabelas da apresentação
 
@@ -103,10 +106,59 @@ APRESENTACAO = [
 ]
 
 
+def decimal(valor, casas=4):
+    return f"{valor:.{casas}f}".replace(".", ",")
+
+
+def mostrar_tabelas():
+    """Exibe as tabelas da apresentação final, indicando a origem de cada linha."""
+    linhas = {}
+    divergencias = 0
+    for rotulo, esperado, arquivos in APRESENTACAO:
+        dataset, prompt = (parte.strip() for parte in rotulo.split("(")[0].split("|"))
+        if arquivos is None:
+            tp, fn, tn, fp = esperado
+            contagem = esperado
+            valores = ((tp + tn) / sum(esperado), tp / (tp + fp), tp / (tp + fn), 2 * tp / (2 * tp + fp + fn))
+            origem = "informado*"
+        else:
+            pos, neg = (carregar(os.path.join(RES, a)) for a in arquivos)
+            contagem, valores = metricas(pos, neg)
+            origem = "recalculado" if contagem == esperado else "DIVERGE"
+            divergencias += contagem != esperado
+        linhas.setdefault(dataset, []).append((prompt, contagem, valores, origem))
+
+    modelo = "{:<7}{:>4}{:>4}{:>4}{:>4}{:>10}{:>10}{:>8}{:>10}  {}"
+    for dataset, itens in linhas.items():
+        print(f"\n{dataset}")
+        print(modelo.format("Prompt", "TP", "FN", "TN", "FP", "Acurácia", "Precisão", "Recall", "F1-score", "Origem"))
+        for prompt, contagem, valores, origem in itens:
+            print(modelo.format(prompt, *contagem, *map(decimal, valores), origem))
+
+    jev = next(v for p, _, v, _ in linhas["MergeDataset"] if p == "3SAT")
+    comparacao = "{:<15}{:>18}{:>17}"
+    print("\nComparação com a análise estática")
+    print(comparacao.format("Medida", "Análise estática", "Jev 3SAT*"))
+    for nome, estatica, valor in (("Precisão", "0,43", jev[1]), ("Recall", "0,60", jev[2]),
+                                  ("F1", "0,50", jev[3]), ("Acurácia", "0,60", jev[0])):
+        print(comparacao.format(nome, estatica, decimal(valor)))
+    print(comparacao.format("Tempo mediano", "17,8 s", "0,2 a 0,4 s**"))
+
+    print("\nrecalculado: obtido agora das respostas brutas do modelo.")
+    print("*  informado na apresentação; as respostas brutas do 3SAT não estão no repositório.")
+    print("** latência de outras execuções; o tempo do 3SAT não foi medido.")
+    print("Análise estática: preprint arXiv:2310.04269, sobre outro conjunto de dados.")
+    return 1 if divergencias else 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--avaliar", nargs=2, metavar=("POSITIVOS", "NEGATIVOS"))
+    ap.add_argument("--tabelas", action="store_true", help="exibe as tabelas da apresentação final")
     args = ap.parse_args()
+
+    if args.tabelas:
+        return mostrar_tabelas()
 
     if args.avaliar:
         pos, neg = carregar(args.avaliar[0]), carregar(args.avaliar[1])

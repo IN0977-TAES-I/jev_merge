@@ -24,16 +24,43 @@ interferência em cenários de merge Java. Para cada cenário o modelo recebe as
 
 ## Resultados apresentados
 
-Positivo = cenário com interferência.
+Tabelas da apresentação final. Positivo = cenário com interferência. Para exibi-las no terminal:
 
-| Dataset | Prompt | Execução | TP | FN | TN | FP | F1 | Respostas brutas |
-|---|---|---|---|---|---|---|---|---|
-| Java Toy | Basic | EXP-003 | 10 | 0 | 10 | 0 | 1,0000 | sim |
-| Java Toy | Pro | EXP-013 | 10 | 0 | 9 | 1 | 0,9524 | sim |
-| Java Toy | 3SAT | EXP-032 | 10 | 0 | 9 | 1 | 0,9524 | **não** |
-| MergeDataset | Basic | EXP-006 | 10 | 6 | 17 | 85 | 0,1802 | sim |
-| MergeDataset | Pro | EXP-020 | 7 | 10 | 33 | 61 | 0,1647 | sim |
-| MergeDataset | 3SAT | EXP-037 | 11 | 6 | 42 | 51 | 0,2785 | **não** |
+```bash
+docker compose run --rm replica
+```
+
+### Java Toy Dataset
+
+| Prompt | TP | FN | TN | FP | Acurácia | Precisão | Recall | F1-score | Origem |
+|---|---|---|---|---|---|---|---|---|---|
+| Basic | 10 | 0 | 10 | 0 | 1,0000 | 1,0000 | 1,0000 | 1,0000 | recalculado (EXP-003) |
+| Pro | 10 | 0 | 9 | 1 | 0,9500 | 0,9091 | 1,0000 | 0,9524 | recalculado (EXP-013) |
+| 3SAT | 10 | 0 | 9 | 1 | 0,9500 | 0,9091 | 1,0000 | 0,9524 | informado\* (EXP-032) |
+
+### MergeDataset
+
+| Prompt | TP | FN | TN | FP | Acurácia | Precisão | Recall | F1-score | Origem |
+|---|---|---|---|---|---|---|---|---|---|
+| Basic | 10 | 6 | 17 | 85 | 0,2288 | 0,1053 | 0,6250 | 0,1802 | recalculado (EXP-006) |
+| Pro | 7 | 10 | 33 | 61 | 0,3604 | 0,1029 | 0,4118 | 0,1647 | recalculado (EXP-020) |
+| 3SAT | 11 | 6 | 42 | 51 | 0,4818 | 0,1774 | 0,6471 | 0,2785 | informado\* (EXP-037) |
+
+### Comparação com a análise estática
+
+| Medida | Análise estática | Jev 3SAT\* |
+|---|---|---|
+| Precisão | 0,43 | 0,1774 |
+| Recall | 0,60 | 0,6471 |
+| F1 | 0,50 | 0,2785 |
+| Acurácia | 0,60 | 0,4818 |
+| Tempo mediano | 17,8 s | 0,2 a 0,4 s\*\* |
+
+- **recalculado:** obtido das respostas brutas do modelo que estão no repositório.
+- \* **informado:** valor da apresentação; as respostas brutas do 3SAT não estão no repositório.
+- \*\* Latência de outras execuções; o tempo do 3SAT não foi medido.
+- A análise estática vem do preprint [arXiv:2310.04269](https://arxiv.org/abs/2310.04269), sobre outro
+  conjunto de dados.
 
 Antes de comparar linhas, leia as [limitações da replicação](#limitações-da-replicação).
 
@@ -51,7 +78,11 @@ cd project_ideia
 docker compose build
 ```
 
-### 2. Conferir os resultados (sem chave e sem API)
+### 2. Exibir e conferir os resultados (sem chave e sem API)
+
+```bash
+docker compose run --rm replica resultados
+```
 
 ```bash
 docker compose run --rm replica conferir

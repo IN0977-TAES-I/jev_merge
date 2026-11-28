@@ -23,4 +23,4 @@ RUN mkdir -p results/replica && chown node:node results/replica
 
 USER node
 ENTRYPOINT ["/projeto/scripts/replicar.sh"]
-CMD ["conferir"]
+CMD ["resultados"]
