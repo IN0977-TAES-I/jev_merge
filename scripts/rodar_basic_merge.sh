@@ -5,11 +5,13 @@
 set -euo pipefail
 raiz="$(cd "$(dirname "$0")/.." && pwd)"
 exp="$raiz/experimento"
-[ -f "$exp/.env" ] || { echo "Crie experimento/.env a partir de .env.example com sua TYPESAFE_API_KEY"; exit 1; }
+# A chave pode vir do ambiente (contêiner) ou de experimento/.env
+[ -n "${TYPESAFE_API_KEY:-}" ] || [ -f "$exp/.env" ] || {
+  echo "Defina TYPESAFE_API_KEY ou crie experimento/.env a partir de .env.example"; exit 1; }
 [ -d "$exp/node_modules" ] || (cd "$exp" && npm ci)
 
 # Os scripts procuram o dataset na própria pasta, então copiamos os dois para lá.
-tmp="$exp/.replica"
+tmp="$exp/results/replica/.tmp-basic"
 rm -rf "$tmp"
 mkdir -p "$tmp"
 cp -R "$raiz/datasets/merge-118/." "$tmp/"
@@ -19,8 +21,11 @@ cp "$exp/code/mergedataset/basic/interference_reduced_mergedataset.ts" \
 saida="$exp/results/replica/basic-merge-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$saida"
 cd "$exp"
-npx tsx --env-file=.env .replica/interference_reduced_mergedataset.ts | tee "$saida/interference.json"
-npx tsx --env-file=.env .replica/no-interference_reduced_mergedataset.ts | tee "$saida/no_interference.json"
+opcoes=()
+if [ -f .env ]; then opcoes=(--env-file=.env); fi
+rodar() { node_modules/.bin/tsx ${opcoes[@]+"${opcoes[@]}"} "$tmp/$1"; }
+rodar interference_reduced_mergedataset.ts | tee "$saida/interference.json"
+rodar no-interference_reduced_mergedataset.ts | tee "$saida/no_interference.json"
 rm -rf "$tmp"
 
 echo

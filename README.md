@@ -19,6 +19,8 @@ interferência em cenários de merge Java. Para cada cenário o modelo recebe as
 | [`resultados/`](resultados/) | Planilha com todas as execuções ([planilha_resultados.xlsx](resultados/planilha_resultados.xlsx)) |
 | [`scripts/`](scripts/) | Conferência dos resultados e repetição da linha Basic do MergeDataset |
 | [`docs/`](docs/) | Ideias iniciais do projeto |
+| [`Dockerfile`](Dockerfile), [`docker-compose.yml`](docker-compose.yml) | [Replicação em contêiner](#replicação-com-docker-recomendada) |
+| `saida/` | Respostas das execuções feitas no contêiner (não versionadas) |
 
 ## Resultados apresentados
 
@@ -35,7 +37,88 @@ Positivo = cenário com interferência.
 
 Antes de comparar linhas, leia as [limitações da replicação](#limitações-da-replicação).
 
-## Requisitos
+## Replicação com Docker (recomendada)
+
+O contêiner já traz Node.js 22, Python 3, Java 17 e as dependências travadas em
+`package-lock.json`. É preciso apenas ter o [Docker](https://docs.docker.com/get-docker/) com o
+Compose v2.
+
+### 1. Clonar e construir a imagem
+
+```bash
+git clone --branch entrega-final https://github.com/IN0977-TAES-I/project_ideia.git
+cd project_ideia
+docker compose build
+```
+
+### 2. Conferir os resultados (sem chave e sem API)
+
+```bash
+docker compose run --rm replica conferir
+```
+
+A saída esperada tem quatro linhas `[OK]`, duas linhas `[SEM DADOS]` (3SAT) e `Divergências: 0`.
+
+```bash
+docker compose run --rm replica listar
+```
+
+### 3. Informar a chave da API
+
+```bash
+cp .env.example .env
+```
+
+Edite `.env` e preencha `TYPESAFE_API_KEY` com a **sua** chave. Nenhuma chave é distribuída com o
+projeto. O arquivo é ignorado pelo Git e não é copiado para a imagem: a chave só é lida na hora da
+execução.
+
+### 4. Rodar o experimento
+
+Cada cenário é uma chamada paga à API. Teste primeiro com poucos cenários (`--limit` vale para todos os comandos, exceto
+`merge-basic`):
+
+```bash
+docker compose run --rm replica toy-pro --limit 3
+```
+
+| Linha da apresentação | Comando | Chamadas |
+|---|---|---|
+| Java Toy, Basic | `docker compose run --rm replica toy-basic` | 20 |
+| Java Toy, Pro | `docker compose run --rm replica toy-pro` | 20 |
+| MergeDataset, Basic | `docker compose run --rm replica merge-basic` | 118 |
+| MergeDataset, Pro | `docker compose run --rm replica merge-pro` | 111 |
+| Java Toy, 3SAT (não verificado) | `docker compose run --rm replica 3sat-toy` | 20 |
+| MergeDataset, 3SAT (não verificado) | `docker compose run --rm replica 3sat-merge` | 111 |
+| Java Toy, Pro sem comentários ([limitação 3](#limitações-da-replicação)) | `docker compose run --rm replica toy-pro-sem-comentarios` | 20 |
+
+Cada comando mostra TP, FN, TN, FP e as métricas ao terminar. As respostas do modelo ficam em
+`saida/`. Compare com a tabela de [resultados apresentados](#resultados-apresentados).
+
+### Modelo e variação
+
+O contêiner pede o modelo `jev-1.14.0`, registrado nas respostas originais. Se essa versão não
+estiver mais disponível, defina `TYPESAFE_DEFAULT_MODEL=jev-latest` no `.env` e registre a versão
+que aparecer nas respostas. Mesmo com a mesma versão, o serviço não é determinístico (veja
+[variação esperada](#variação-esperada)).
+
+### Problemas comuns
+
+- **Erro de permissão ao gravar em `saida/` (Linux):** acrescente seu usuário ao comando.
+
+```bash
+docker compose run --rm --user "$(id -u):$(id -g)" replica toy-pro --limit 3
+```
+
+- **Alterou código ou datasets:** reconstrua com `docker compose build`.
+
+---
+
+## Replicação sem Docker
+
+Alternativa para quem prefere instalar as ferramentas na própria máquina.
+
+### Requisitos
 
 | Para | É preciso |
 |---|---|
@@ -46,14 +129,14 @@ Antes de comparar linhas, leia as [limitações da replicação](#limitações-d
 
 Linux ou macOS. No Windows, use o WSL (há pastas de cenário com nomes longos).
 
-## Passo 1. Clonar
+### Passo 1. Clonar
 
 ```bash
 git clone --branch entrega-final https://github.com/IN0977-TAES-I/project_ideia.git
 cd project_ideia
 ```
 
-## Passo 2. Conferir os resultados sem usar a API
+### Passo 2. Conferir os resultados sem usar a API
 
 ```bash
 python3 scripts/conferir_resultados.py
@@ -66,7 +149,7 @@ tem quatro linhas `[OK]`, duas linhas `[SEM DADOS]` (3SAT) e `Divergências: 0`.
 a 0,7 (acaso de 0,5 mais um incremento de 0,2). Qualquer outro caso, inclusive erro da API, conta
 como erro.
 
-## Passo 3. Preparar o ambiente
+### Passo 3. Preparar o ambiente
 
 ```bash
 cd experimento
@@ -79,11 +162,11 @@ Cada cenário é uma chamada paga à API.
 
 Para testar com poucos cenários, acrescente `--limit 3` a um comando `./run.sh`.
 
-## Passo 4. Rodar o experimento
+### Passo 4. Rodar o experimento
 
 Os comandos abaixo partem da pasta `experimento/`.
 
-### Java Toy, Basic (20 chamadas)
+#### Java Toy, Basic (20 chamadas)
 
 ```bash
 ./run.sh --language java --datasets-dir ../datasets/toy --results-dir results/replica/toy-basic
@@ -93,7 +176,7 @@ Os comandos abaixo partem da pasta `experimento/`.
 python3 ../scripts/conferir_resultados.py --avaliar results/replica/toy-basic/java/interference_qwen_java_toy_dataset results/replica/toy-basic/java/no-interference_qwen_java_toy_dataset
 ```
 
-### Java Toy, Pro (20 chamadas)
+#### Java Toy, Pro (20 chamadas)
 
 ```bash
 ./run.sh --prompt pro --language java --datasets-dir ../datasets/toy --results-dir results/replica/toy-pro
@@ -103,7 +186,7 @@ python3 ../scripts/conferir_resultados.py --avaliar results/replica/toy-basic/ja
 python3 ../scripts/conferir_resultados.py --avaliar results/replica/toy-pro/java/interference_qwen_java_toy_dataset results/replica/toy-pro/java/no-interference_qwen_java_toy_dataset
 ```
 
-### MergeDataset, Basic (118 chamadas)
+#### MergeDataset, Basic (118 chamadas)
 
 Usa os scripts originais de `code/mergedataset/basic/`. O comando já mostra as métricas no final.
 
@@ -111,7 +194,7 @@ Usa os scripts originais de `code/mergedataset/basic/`. O comando já mostra as 
 ../scripts/rodar_basic_merge.sh
 ```
 
-### MergeDataset, Pro (111 chamadas)
+#### MergeDataset, Pro (111 chamadas)
 
 ```bash
 ./run.sh --prompt pro --clean --language java --name-template "{kind}_reduced_mergedataset" --datasets-dir ../datasets/merge-111 --results-dir results/replica/merge-pro
@@ -123,7 +206,7 @@ python3 ../scripts/conferir_resultados.py --avaliar results/replica/merge-pro/ja
 
 `--clean` remove comentários, `package` e `import` antes de montar o prompt.
 
-### 3SAT (replicação não verificada)
+#### 3SAT (replicação não verificada)
 
 A configuração exata das execuções EXP-032 e EXP-037 não ficou registrada. O candidato mais
 próximo neste repositório é `run_3sat.ts` com o prompt
@@ -153,7 +236,7 @@ python3 ../scripts/conferir_resultados.py --avaliar "results/replica/3sat-merge/
 Se rodar o mesmo comando mais de uma vez, apague a pasta de saída antes: o `--avaliar` soma todos
 os arquivos que casam com o padrão.
 
-### Variação esperada
+#### Variação esperada
 
 As execuções originais usaram o modelo `jev-1.14.0`. O serviço não é determinístico e a versão do
 modelo pode mudar, então probabilidades próximas de 0,7 podem trocar de lado. Como referência,
