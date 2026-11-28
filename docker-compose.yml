@@ -1,0 +1,12 @@
+services:
+  replica:
+    build: .
+    image: in0977-jev-replica
+    environment:
+      # Lidos do arquivo .env na raiz (ignorado pelo Git) ou do seu terminal
+      TYPESAFE_API_KEY: ${TYPESAFE_API_KEY:-}
+      # Versão do modelo registrada nas respostas originais
+      TYPESAFE_DEFAULT_MODEL: ${TYPESAFE_DEFAULT_MODEL:-jev-1.14.0}
+    volumes:
+      # As respostas de cada execução ficam em ./saida
+      - ./saida:/projeto/experimento/results/replica

@@ -1,0 +1,16 @@
+# Nada com segredo entra na imagem
+**/.env
+**/.env.*
+!**/.env.example
+
+**/node_modules
+**/__pycache__
+**/.DS_Store
+.git
+saida
+apresentacao
+docs
+resultados
+experimento/.replica
+experimento/results/replica
+experimento/results/pro-3sat

@@ -2,7 +2,6 @@
 .env
 node_modules/
 __pycache__/
-experimento/.replica/
 experimento/results/replica/
 experimento/results/pro-3sat/
 apresentacao/*.aux
@@ -13,3 +12,5 @@ apresentacao/*.nav
 apresentacao/*.out
 apresentacao/*.snm
 apresentacao/*.toc
+saida/*
+!saida/.gitkeep
