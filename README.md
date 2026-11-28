@@ -73,7 +73,7 @@ Compose v2.
 ### 1. Clonar e construir a imagem
 
 ```bash
-git clone --branch entrega-final https://github.com/IN0977-TAES-I/project_ideia.git
+git clone https://github.com/IN0977-TAES-I/project_ideia.git
 cd project_ideia
 docker compose build
 ```
@@ -163,7 +163,7 @@ Linux ou macOS. No Windows, use o WSL (há pastas de cenário com nomes longos).
 ### Passo 1. Clonar
 
 ```bash
-git clone --branch entrega-final https://github.com/IN0977-TAES-I/project_ideia.git
+git clone https://github.com/IN0977-TAES-I/project_ideia.git
 cd project_ideia
 ```
 
@@ -276,9 +276,10 @@ duas rodadas seguidas do Pro no MergeDataset deram 7/10/33/61 e 6/11/33/61 (TP/F
 ## Limitações da replicação
 
 1. **3SAT sem respostas brutas.** Os números de EXP-032 e EXP-037 existem apenas na planilha. A
-   EXP-037 soma 110 cenários.
+   planilha identifica a EXP-037 com `S=111`, mas as contagens somam 110 cenários.
 2. **Versões diferentes do MergeDataset.** Basic usou 118 pastas (16 com e 102 sem interferência);
-   Pro usou 111 (17 e 94); 3SAT soma 110. As três linhas não são diretamente comparáveis.
+   Pro usou 111 (17 e 94); 3SAT soma 110. As três linhas não são diretamente comparáveis. A planilha
+   rotula a EXP-006 (Basic) como `S=111`, mas as contagens e as respostas brutas somam 118.
 3. **Vazamento de rótulo no Java Toy.** Os 10 arquivos `merge.java` com interferência têm
    comentários `TRAP` que descrevem o defeito; os 10 sem interferência não têm. Basic e Pro enviam
    esses comentários ao modelo. Em uma rodada adicional do Pro **sem** comentários, o resultado foi
