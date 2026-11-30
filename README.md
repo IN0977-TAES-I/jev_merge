@@ -43,7 +43,7 @@ docker compose run --rm replica
 | Prompt | TP | FN | TN | FP | Acurácia | Precisão | Recall | F1-score | Origem |
 |---|---|---|---|---|---|---|---|---|---|
 | Basic | 10 | 6 | 17 | 85 | 0,2288 | 0,1053 | 0,6250 | 0,1802 | recalculado (EXP-006) |
-| Pro | 7 | 10 | 33 | 61 | 0,3604 | 0,1029 | 0,4118 | 0,1647 | recalculado (EXP-020) |
+| Pro | 7 | 10 | 33 | 61 | 0,3604 | 0,1029 | 0,4111 | 0,1647 | recalculado (EXP-020) |
 | 3SAT | 11 | 6 | 42 | 51 | 0,4818 | 0,1774 | 0,6471 | 0,2785 | informado\* (EXP-037) |
 
 ### Comparação com a análise estática
@@ -117,7 +117,7 @@ docker compose run --rm replica toy-pro --limit 3
 |---|---|---|
 | Java Toy, Basic | `docker compose run --rm replica toy-basic` | 20 |
 | Java Toy, Pro | `docker compose run --rm replica toy-pro` | 20 |
-| MergeDataset, Basic | `docker compose run --rm replica merge-basic` | 118 |
+| MergeDataset, Basic | `docker compose run --rm replica merge-basic` | 111 |
 | MergeDataset, Pro | `docker compose run --rm replica merge-pro` | 111 |
 | Java Toy, 3SAT (não verificado) | `docker compose run --rm replica 3sat-toy` | 20 |
 | MergeDataset, 3SAT (não verificado) | `docker compose run --rm replica 3sat-merge` | 111 |
@@ -217,7 +217,7 @@ python3 ../scripts/conferir_resultados.py --avaliar results/replica/toy-basic/ja
 python3 ../scripts/conferir_resultados.py --avaliar results/replica/toy-pro/java/interference_qwen_java_toy_dataset results/replica/toy-pro/java/no-interference_qwen_java_toy_dataset
 ```
 
-#### MergeDataset, Basic (118 chamadas)
+#### MergeDataset, Basic (111 chamadas)
 
 Usa os scripts originais de `code/mergedataset/basic/`. O comando já mostra as métricas no final.
 
@@ -277,9 +277,9 @@ duas rodadas seguidas do Pro no MergeDataset deram 7/10/33/61 e 6/11/33/61 (TP/F
 
 1. **3SAT sem respostas brutas.** Os números de EXP-032 e EXP-037 existem apenas na planilha. A
    planilha identifica a EXP-037 com `S=111`, mas as contagens somam 110 cenários.
-2. **Versões diferentes do MergeDataset.** Basic usou 118 pastas (16 com e 102 sem interferência);
+2. **Versões diferentes do MergeDataset.** Basic usou 111 pastas (16 com e 102 sem interferência);
    Pro usou 111 (17 e 94); 3SAT soma 110. As três linhas não são diretamente comparáveis. A planilha
-   rotula a EXP-006 (Basic) como `S=111`, mas as contagens e as respostas brutas somam 118.
+   rotula a EXP-006 (Basic) como `S=111`, mas as contagens e as respostas brutas somam 111.
 3. **Vazamento de rótulo no Java Toy.** Os 10 arquivos `merge.java` com interferência têm
    comentários `TRAP` que descrevem o defeito; os 10 sem interferência não têm. Basic e Pro enviam
    esses comentários ao modelo. Em uma rodada adicional do Pro **sem** comentários, o resultado foi
